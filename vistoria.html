@@ -857,6 +857,7 @@
       white-space: pre-wrap !important;
     }
 </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body class="locked">
 
@@ -1010,17 +1011,16 @@
     </div>
 
     <!-- BARRA DE AÇÕES -->
-    <div class="actions-bar">
-      <div>
-        <button type="button" class="btn btn-primary" onclick="gerarEImprimirPDF()">
-          📄 Gerar PDF com Fotos p/ Gov.br
-        </button>
-      </div>
-      <div>
-        <button type="button" class="btn btn-success" onclick="abrirAppGovBr()" title="Abrir o aplicativo Gov.br no celular para assinar o documento">
-          📱 Abrir App Gov.br (Assinar)
-        </button>
-      </div>
+    <div class="actions-bar" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center;">
+      <button type="button" class="btn btn-success" style="font-size: 15px; padding: 13px 22px; font-weight: 700; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);" onclick="salvarPdfEAbrirGovBr()">
+        🚀 1-Clique: Salvar PDF e Abrir Gov.br
+      </button>
+      <button type="button" class="btn btn-primary" onclick="gerarEImprimirPDF()">
+        📄 Salvar / Imprimir via Navegador
+      </button>
+      <button type="button" class="btn btn-secondary" onclick="executarAberturaGovBr()">
+        📱 Apenas Abrir App Gov.br
+      </button>
     </div>
   </div>
 
@@ -1637,10 +1637,8 @@
       const assinadorWeb = "https://assinador.iti.br/";
 
       if (isAndroid) {
-        // Abre o app Gov.br no Android pelo Chrome Intent; se não tiver instalado, abre o assinador web
         window.location.href = "intent://#Intent;scheme=meugovbr;package=br.gov.meugovbr;S.browser_fallback_url=" + encodeURIComponent(assinadorWeb) + ";end";
       } else if (isIOS) {
-        // Tenta abrir o app Gov.br no iPhone/iPad
         const now = Date.now();
         window.location.href = "meugovbr://";
         setTimeout(() => {
@@ -1649,13 +1647,22 @@
           }
         }, 1500);
       } else {
-        // No Computador (Desktop), abre diretamente o portal de assinatura eletrônica do Gov.br
         window.open(assinadorWeb, "_blank");
       }
     }
 
-    function gerarEImprimirPDF() {
-      // 1. Atualizar dados gerais no layout de impressão
+    function fecharModalGov() {
+      const modal = document.getElementById('modal-gov-download');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function executarAberturaGovBr() {
+      abrirAppGovBr();
+    }
+
+    // Prepara todos os dados no layout do documento antes de gerar o PDF
+    function prepararDocumentoParaImpressao() {
+      // 1. Atualizar dados gerais
       document.getElementById('p-endereco').innerText = document.getElementById('f-endereco').value;
       document.getElementById('p-locataria').innerText = document.getElementById('f-locataria').value;
       document.getElementById('p-data').innerText = formatarDataBR(document.getElementById('f-data').value);
@@ -1666,7 +1673,7 @@
       const obsGeral = document.getElementById('f-observacoes').value.trim();
       document.getElementById('p-observacoes').innerText = obsGeral || 'Imóvel e móveis entregues em perfeita ordem, limpos e sem avarias observadas além do desgaste natural.';
 
-      // 2. Montar tabelas da Página 1 e Página 2 (distribuição inteligente e dinâmica)
+      // 2. Montar tabelas dinamicamente
       let t1Html = '';
       let t2Html = '';
 
@@ -1706,7 +1713,7 @@
       document.getElementById('p-table-p1').innerHTML = t1Html;
       document.getElementById('p-table-p2').innerHTML = t2Html;
 
-      // 3. Montar Relatório Fotográfico (Anexo I)
+      // 3. Montar fotos
       let allPhotos = [];
       Object.keys(photosStore).forEach(k => {
         photosStore[k].forEach(p => {
@@ -1717,7 +1724,6 @@
       const photosContainer = document.getElementById('print-photos-container');
       const photosGrid = document.getElementById('doc-photos-grid');
 
-      // Atualizar nomes no cabeçalho e assinaturas
       const vNome = (document.getElementById('f-vistoriador').value || '').trim();
       const vistoriadorFinal = vNome ? vNome.toUpperCase() : 'VISTORIADOR RESPONSÁVEL';
       document.getElementById('p-vistoriador-sig-nome').innerText = vistoriadorFinal;
@@ -1746,20 +1752,77 @@
         });
         photosGrid.innerHTML = pGridHtml;
 
-        // Mover assinaturas para o final de tudo (inclusive de todas as fotos)
         photosSlot.innerHTML = '';
         photosSlot.appendChild(sigBlock);
         p2Slot.innerHTML = '<div style="font-size: 7.5pt; color: #64748b; font-style: italic; margin-top: 12px; text-align: center; border: 1px dashed #cbd5e1; padding: 6px; border-radius: 4px;">(Declaração de conformidade e assinaturas consolidadas ao final do Anexo Fotográfico, na conclusão deste laudo)</div>';
       } else {
         photosContainer.style.display = 'none';
-        // Se não houver fotos, assinaturas ficam no final da Página 2
         photosSlot.innerHTML = '';
         p2Slot.innerHTML = '';
         p2Slot.appendChild(sigBlock);
       }
+    }
 
-      // 4. Abrir caixa de impressão / Salvar como PDF
+    function gerarEImprimirPDF() {
+      prepararDocumentoParaImpressao();
       window.print();
+    }
+
+    // Fluxo Integrado: Salva o PDF no aparelho e em seguida abre o aplicativo Gov.br
+    function salvarPdfEAbrirGovBr() {
+      prepararDocumentoParaImpressao();
+      
+      const modal = document.getElementById('modal-gov-download');
+      const step1 = document.getElementById('modal-gov-step1');
+      const step2 = document.getElementById('modal-gov-step2');
+      if (modal) {
+        modal.style.display = 'flex';
+        step1.style.display = 'block';
+        step2.style.display = 'none';
+      }
+
+      const doc = document.getElementById('print-document');
+      const wrapper = document.createElement('div');
+      wrapper.id = 'pdf-render-temp';
+      wrapper.style.position = 'fixed';
+      wrapper.style.top = '0';
+      wrapper.style.left = '-9999px';
+      wrapper.style.width = '794px';
+      wrapper.style.background = '#ffffff';
+      wrapper.style.zIndex = '-9999';
+      wrapper.innerHTML = doc.innerHTML;
+      document.body.appendChild(wrapper);
+
+      const opt = {
+        margin: [6, 6, 6, 6],
+        filename: 'Ficha_Vistoria_NASW_Thatieli.pdf',
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: { scale: 1.8, useCORS: true, letterRendering: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      if (typeof html2pdf !== 'undefined') {
+        html2pdf().set(opt).from(wrapper).save().then(() => {
+          if (document.body.contains(wrapper)) document.body.removeChild(wrapper);
+          step1.style.display = 'none';
+          step2.style.display = 'block';
+          // Dispara abertura do app Gov.br após baixar
+          setTimeout(() => {
+            executarAberturaGovBr();
+          }, 2200);
+        }).catch(err => {
+          console.error('html2pdf catch:', err);
+          if (document.body.contains(wrapper)) document.body.removeChild(wrapper);
+          step1.style.display = 'none';
+          step2.style.display = 'block';
+          window.print();
+        });
+      } else {
+        if (document.body.contains(wrapper)) document.body.removeChild(wrapper);
+        step1.style.display = 'none';
+        step2.style.display = 'block';
+        window.print();
+      }
     }
 
     // Autenticação da Vistoria (somente /vistoria)
@@ -1821,5 +1884,37 @@
       renderForm();
     });
   </script>
+  <!-- ==================== MODAL DE CONFIRMAÇÃO DE DOWNLOAD E ABERTURA GOV.BR ==================== -->
+  <div id="modal-gov-download" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.85); z-index: 99999999; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+    <div style="background: white; border-radius: 16px; max-width: 440px; width: 100%; padding: 30px 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4); font-family: inherit;">
+      <div id="modal-gov-step1">
+        <div style="font-size: 40px; margin-bottom: 12px; animation: pulse 1s infinite alternate;">⏳</div>
+        <h3 style="margin: 0 0 8px 0; color: #0f172a; font-size: 18px; font-weight: 800;">Gerando e Salvando o PDF...</h3>
+        <p style="margin: 0; font-size: 13px; color: #64748b; line-height: 1.4;">Aguarde alguns segundos enquanto compilamos todas as fotos e termos da vistoria no arquivo PDF.</p>
+      </div>
+      <div id="modal-gov-step2" style="display: none;">
+        <div style="font-size: 44px; margin-bottom: 10px;">✅</div>
+        <h3 style="margin: 0 0 6px 0; color: #16a34a; font-size: 19px; font-weight: 800;">PDF Salvo com Sucesso!</h3>
+        <p style="margin: 0 0 16px 0; font-size: 13px; color: #334155;">
+          O arquivo <strong>Ficha_Vistoria_NASW_Thatieli.pdf</strong> já está salvo na pasta <strong>Downloads</strong> do seu aparelho.
+        </p>
+        <div style="background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 10px; padding: 12px 14px; font-size: 12.5px; color: #1e3a8a; text-align: left; margin-bottom: 20px; line-height: 1.45;">
+          <strong>📲 Próximo passo no App Gov.br:</strong><br>
+          1. O aplicativo Gov.br será aberto a seguir.<br>
+          2. No app, toque em <strong>"Assinar documentos digitais"</strong>.<br>
+          3. Escolha o arquivo que está em <strong>Downloads / Recentes</strong>.<br>
+          4. Posicione sua assinatura digital e conclua!
+        </div>
+        <button type="button" class="btn btn-success" style="width: 100%; padding: 14px; font-size: 15px; font-weight: 700; border-radius: 8px; margin-bottom: 12px;" onclick="executarAberturaGovBr()">
+          📱 Abrir Aplicativo Gov.br Agora
+        </button>
+        <div>
+          <button type="button" onclick="fecharModalGov()" style="background: transparent; border: none; color: #64748b; font-size: 12.5px; cursor: pointer; text-decoration: underline;">
+            Voltar para a Ficha de Vistoria
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
