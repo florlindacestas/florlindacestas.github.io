@@ -11,6 +11,7 @@
     --primary-light: #eff6ff;
     --accent: #2563eb;
     --success: #16a34a;
+    --danger: #dc2626;
     --border: #cbd5e1;
     --bg-light: #f8fafc;
   }
@@ -28,7 +29,7 @@
   /* WEB APP VIEW (SCREEN) */
   @media screen {
     .app-container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 20px auto;
       padding: 0 15px;
     }
@@ -82,6 +83,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .form-grid-2 {
       display: grid;
@@ -122,6 +125,39 @@
       box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
     }
     
+    /* ROOM HEADER & PHOTO CONTROLS */
+    .room-header-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0 10px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .room-title-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .room-photo-btn {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px dashed #0284c7;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .room-photo-btn:hover {
+      background: #bae6fd;
+    }
+    
     /* ROOM ITEM ROW */
     .room-item-row {
       background: #f8fafc;
@@ -145,11 +181,12 @@
     }
     .item-badge {
       font-size: 10px;
-      background: #e2e8f0;
-      color: #475569;
+      background: #dbeafe;
+      color: #1d4ed8;
       padding: 2px 6px;
       border-radius: 4px;
       font-weight: 600;
+      margin-left: 6px;
     }
     .status-buttons {
       display: flex;
@@ -202,11 +239,12 @@
     }
     .item-inputs {
       display: grid;
-      grid-template-columns: 1fr 1.5fr;
+      grid-template-columns: 1fr 1.5fr auto;
       gap: 8px;
       margin-top: 6px;
+      align-items: center;
     }
-    @media (max-width: 500px) {
+    @media (max-width: 600px) {
       .item-inputs {
         grid-template-columns: 1fr;
       }
@@ -217,7 +255,69 @@
       border-radius: 5px;
       font-size: 12px;
       background: white;
+      width: 100%;
     }
+    .btn-photo-item {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .btn-photo-item:hover {
+      background: #dcfce7;
+    }
+    
+    /* PHOTO PREVIEW THUMBNAILS */
+    .photos-preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .photo-thumb-wrap {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .photo-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-del-btn {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: rgba(220, 38, 38, 0.85);
+      color: white;
+      border: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .photo-del-btn:hover {
+      background: #dc2626;
+    }
+
+    /* ACTIONS BAR */
     .actions-bar {
       position: sticky;
       bottom: 15px;
@@ -277,13 +377,13 @@
   @media print {
     @page {
       size: A4 portrait;
-      margin: 9mm 12mm 9mm 12mm;
+      margin: 8mm 11mm 8mm 11mm;
     }
     body {
       background: white !important;
       color: #111 !important;
-      font-size: 8.4pt !important;
-      line-height: 1.28 !important;
+      font-size: 8.2pt !important;
+      line-height: 1.25 !important;
     }
     .app-container {
       display: none !important;
@@ -297,18 +397,18 @@
     .doc-header {
       text-align: center;
       border-bottom: 2px solid #1e3a8a;
-      padding-bottom: 4px;
-      margin-bottom: 6px;
+      padding-bottom: 3px;
+      margin-bottom: 5px;
     }
     .doc-header h1 {
-      font-size: 12.5pt;
+      font-size: 12pt;
       margin: 0 0 1px 0;
       color: #0f172a;
       font-weight: bold;
       text-transform: uppercase;
     }
     .doc-header p {
-      font-size: 7.5pt;
+      font-size: 7.2pt;
       margin: 0;
       color: #475569;
     }
@@ -316,7 +416,7 @@
       display: inline-block;
       background-color: #1e3a8a !important;
       color: white !important;
-      font-size: 7pt;
+      font-size: 6.8pt;
       font-weight: bold;
       padding: 1.5px 6px;
       border-radius: 3px;
@@ -328,19 +428,19 @@
     .doc-info-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      margin-bottom: 5px;
+      gap: 3.5px;
+      margin-bottom: 4px;
     }
     .doc-info-card {
       border: 1px solid #cbd5e1;
-      padding: 3px 6px;
+      padding: 2.5px 5px;
       background: #f8fafc !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
-      font-size: 7.8pt;
+      font-size: 7.6pt;
     }
     .doc-info-card .lbl {
-      font-size: 6.8pt;
+      font-size: 6.5pt;
       font-weight: bold;
       color: #64748b;
       text-transform: uppercase;
@@ -355,16 +455,16 @@
     .doc-meters {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 4px;
-      margin-bottom: 5px;
+      gap: 3.5px;
+      margin-bottom: 4px;
     }
     .doc-section-bar {
       background: #1e3a8a !important;
       color: white !important;
-      font-size: 8.2pt;
+      font-size: 8pt;
       font-weight: bold;
-      padding: 2.5px 6px;
-      margin-top: 5px;
+      padding: 2px 5px;
+      margin-top: 4px;
       text-transform: uppercase;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -372,22 +472,22 @@
     table.doc-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 7.8pt;
+      font-size: 7.6pt;
     }
     table.doc-table th {
       background: #334155 !important;
       color: white !important;
       font-weight: bold;
       text-align: center;
-      padding: 3px 4px;
+      padding: 2.5px 3.5px;
       border: 1px solid #1e293b;
-      font-size: 7pt;
+      font-size: 6.8pt;
       text-transform: uppercase;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
     table.doc-table td {
-      padding: 3.5px 4px;
+      padding: 3px 3.5px;
       border: 1px solid #cbd5e1;
       vertical-align: middle;
     }
@@ -395,8 +495,8 @@
       background: #e2e8f0 !important;
       color: #1e3a8a !important;
       font-weight: bold;
-      font-size: 7.8pt;
-      padding: 2.5px 6px;
+      font-size: 7.6pt;
+      padding: 2px 5px;
       text-transform: uppercase;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -409,21 +509,21 @@
     .doc-obs-box {
       border: 1px solid #cbd5e1;
       padding: 4px 6px;
-      font-size: 7.5pt;
-      margin-top: 5px;
-      min-height: 38px;
+      font-size: 7.2pt;
+      margin-top: 4px;
+      min-height: 32px;
     }
     .doc-sig-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 6px;
+      margin-top: 5px;
     }
     .doc-sig-table td {
       width: 50%;
-      padding: 26px 12px 6px 12px;
+      padding: 22px 10px 5px 10px;
       text-align: center;
       vertical-align: top;
-      font-size: 7.8pt;
+      font-size: 7.6pt;
       line-height: 1.25;
     }
     .doc-sig-line {
@@ -434,11 +534,65 @@
     .doc-footer {
       display: flex;
       justify-content: space-between;
-      font-size: 6.8pt;
+      font-size: 6.5pt;
       color: #64748b;
       border-top: 1px solid #e2e8f0;
       padding-top: 2px;
       margin-top: 4px;
+    }
+
+    /* RELATÓRIO FOTOGRÁFICO NO PDF */
+    .photo-annex-header {
+      text-align: center;
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
+    }
+    .photo-annex-header h2 {
+      font-size: 11pt;
+      margin: 0 0 1px 0;
+      color: #0f172a;
+      text-transform: uppercase;
+    }
+    .photo-annex-header p {
+      font-size: 7.2pt;
+      margin: 0;
+      color: #475569;
+    }
+    .photo-grid-doc {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .photo-card-doc {
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 4px;
+      background: #ffffff !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      text-align: center;
+    }
+    .photo-card-doc img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid #e2e8f0;
+      display: block;
+    }
+    .photo-card-caption {
+      font-size: 7pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 3px;
+      text-align: left;
+    }
+    .photo-card-sub {
+      font-size: 6.5pt;
+      color: #64748b;
+      text-align: left;
     }
   }
 </style>
@@ -448,7 +602,7 @@
   <!-- ==================== APP WEB INTERATIVO ==================== -->
   <div class="app-container">
     <div class="app-header">
-      <h1>Ficha de Vistoria Online</h1>
+      <h1>Ficha de Vistoria Online com Fotos</h1>
       <p>NASW ADMINISTRADORA DE BENS LTDA • Imóvel Cravo e Canela 310 (Casa 01)</p>
       <span class="govbr-badge">✓ Pronto para Assinatura Eletrônica Gov.br</span>
     </div>
@@ -492,10 +646,10 @@
       </div>
     </div>
 
-    <!-- ITENS POR CÔMODO -->
+    <!-- ITENS POR CÔMODO COM FOTOS -->
     <div class="card">
       <div class="card-title">
-        <span>2. Conferência de Cômodos, Móveis e Aparelhos</span>
+        <span>2. Conferência de Cômodos, Móveis, Aparelhos e Fotos</span>
         <button type="button" class="btn btn-secondary" style="font-size: 11px; padding: 4px 8px;" onclick="marcarTodosBom()">Marcar Todos como Bom</button>
       </div>
 
@@ -512,11 +666,19 @@
       </div>
     </div>
 
+    <!-- RESUMO DE FOTOS ANEXADAS -->
+    <div class="card" id="card-photos-summary" style="display: none;">
+      <div class="card-title">
+        <span>📸 Fotos Anexadas (<span id="total-photos-count">0</span>)</span>
+      </div>
+      <div id="global-photos-strip" class="photos-preview-strip"></div>
+    </div>
+
     <!-- BARRA DE AÇÕES -->
     <div class="actions-bar">
       <div>
         <button type="button" class="btn btn-primary" onclick="gerarEImprimirPDF()">
-          📄 Gerar PDF para Assinatura Gov.br
+          📄 Gerar PDF com Fotos p/ Gov.br
         </button>
       </div>
       <div>
@@ -526,6 +688,9 @@
       </div>
     </div>
   </div>
+
+  <!-- INPUT FILE OCULTO REUTILIZÁVEL -->
+  <input type="file" id="hidden-file-input" accept="image/*" capture="environment" style="display: none;">
 
   <!-- ==================== DOCUMENTO IMPRESSO (P/ GERAR PDF GOV.BR) ==================== -->
   <div id="print-document">
@@ -597,7 +762,7 @@
 
       <div class="doc-footer">
         <span>Vistoria Inicial – NASW Administradora de Bens Ltda / Thatieli Batu Uroda</span>
-        <span>Página 1 de 2</span>
+        <span>Página 1</span>
       </div>
     </div>
 
@@ -629,7 +794,7 @@
       </div>
 
       <div style="font-size: 7.2pt; color: #334155; margin-top: 5px; line-height: 1.25; text-align: justify;">
-        <strong>Declaração de Conformidade:</strong> As partes declaram que vistoriaram conjuntamente o imóvel supra, concordando expressamente com a discriminação dos móveis e com o estado de conservação consignado neste laudo. O presente Termo de Vistoria Inicial é parte integrante e indissociável do Contrato de Locação Residencial firmado em 28/11/2026, válido inclusive mediante assinatura eletrônica das partes perante o portal Gov.br.
+        <strong>Declaração de Conformidade:</strong> As partes declaram que vistoriaram conjuntamente o imóvel supra, concordando expressamente com a discriminação dos móveis, fotos anexadas e com o estado de conservação consignado neste laudo. O presente Termo de Vistoria Inicial é parte integrante e indissociável do Contrato de Locação Residencial firmado em 28/11/2026, válido inclusive mediante assinatura eletrônica das partes perante o portal Gov.br.
       </div>
 
       <table class="doc-sig-table">
@@ -649,9 +814,26 @@
         </tr>
       </table>
 
-      <div class="doc-footer" style="margin-top: 6px;">
+      <div class="doc-footer" style="margin-top: 5px;">
         <span>Vistoria Inicial – NASW Administradora de Bens Ltda / Thatieli Batu Uroda</span>
-        <span>Página 2 de 2</span>
+        <span>Página 2</span>
+      </div>
+    </div>
+
+    <!-- PÁGINA 3+ : ANEXO FOTOGRÁFICO (SE HOUVER FOTOS) -->
+    <div id="print-photos-container" style="display: none;">
+      <div class="p-break">
+        <div class="photo-annex-header">
+          <h2>Anexo I – Relatório Fotográfico de Vistoria</h2>
+          <p>Registros fotográficos dos cômodos, instalações, móveis e equipamentos realizados em 28/11/2026</p>
+        </div>
+        <div class="photo-grid-doc" id="doc-photos-grid">
+          <!-- Fotos inseridas dinamicamente -->
+        </div>
+        <div class="doc-footer" style="margin-top: 10px;">
+          <span>Anexo Fotográfico – NASW Administradora de Bens Ltda / Thatieli Batu Uroda</span>
+          <span>Anexo I</span>
+        </div>
       </div>
     </div>
   </div>
@@ -660,6 +842,7 @@
     // LISTA ESTRUTURADA DE CÔMODOS E ITENS
     const roomsData = [
       {
+        id: "room-cozinha",
         room: "Cozinha",
         icon: "🍳",
         page: 1,
@@ -673,6 +856,7 @@
         ]
       },
       {
+        id: "room-sala",
         room: "Sala de Estar",
         icon: "🛋️",
         page: 1,
@@ -684,6 +868,7 @@
         ]
       },
       {
+        id: "room-q1",
         room: "Quarto 1 (Casal)",
         icon: "🛏️",
         page: 1,
@@ -695,6 +880,7 @@
         ]
       },
       {
+        id: "room-q2",
         room: "Quarto 2",
         icon: "🛏️",
         page: 2,
@@ -704,6 +890,7 @@
         ]
       },
       {
+        id: "room-banheiro",
         room: "Banheiro Social",
         icon: "🚿",
         page: 2,
@@ -718,6 +905,7 @@
         ]
       },
       {
+        id: "room-lavanderia",
         room: "Lavanderia",
         icon: "🧺",
         page: 2,
@@ -729,6 +917,7 @@
         ]
       },
       {
+        id: "room-externa",
         room: "Área Externa e Garagem",
         icon: "🏠",
         page: 2,
@@ -741,14 +930,9 @@
       }
     ];
 
-    const statusMap = {
-      'N': 'Novo',
-      'Ó': 'Ótimo',
-      'B': 'Bom',
-      'R': 'Regular',
-      'P': 'Precário',
-      'Q': 'Danificado'
-    };
+    // ARMAZENAMENTO DAS FOTOS: { targetId: [ { dataUrl, label, sub } ] }
+    const photosStore = {};
+    let currentPhotoTarget = null;
 
     // Renderiza os campos interativos do formulário
     function renderForm() {
@@ -756,7 +940,15 @@
       let html = '';
 
       roomsData.forEach(r => {
-        html += `<h3 style="font-size: 14px; color: #1e3a8a; margin: 16px 0 8px 0; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 4px;">${r.icon} ${r.room}</h3>`;
+        html += `
+          <div class="room-header-box">
+            <span class="room-title-text">${r.icon} ${r.room}</span>
+            <button type="button" class="room-photo-btn" onclick="triggerPhotoUpload('${r.id}', 'Visão Geral - ${r.room}', 'Foto do Cômodo')">
+              📷 Foto do Cômodo (+)
+            </button>
+          </div>
+          <div id="photos-strip-${r.id}" class="photos-preview-strip" style="margin-bottom: 10px;"></div>
+        `;
         
         r.items.forEach(item => {
           html += `
@@ -764,7 +956,7 @@
               <div class="room-item-header">
                 <div>
                   <span class="item-label">${item.name}</span>
-                  ${item.isAppliance ? '<span class="item-badge" style="background: #dbeafe; color: #1d4ed8;">Aparelho / Eletro</span>' : ''}
+                  ${item.isAppliance ? '<span class="item-badge">Aparelho / Eletro</span>' : ''}
                 </div>
                 <div class="status-buttons">
                   <button type="button" class="status-btn ${item.defaultStatus === 'N' ? 'selected-novo' : ''}" onclick="selectStatus('${item.id}', 'N', this)">N (Novo)</button>
@@ -779,7 +971,11 @@
               <div class="item-inputs">
                 <input type="text" class="item-input" id="marca-${item.id}" placeholder="${item.isAppliance ? 'Marca, Modelo ou Nº de Série (Ex: Electrolux, Brastemp)' : 'Marca / Material / Detalhe (opcional)'}" value="${item.defaultBrand || ''}">
                 <input type="text" class="item-input" id="obs-${item.id}" placeholder="Observação ou detalhe (Ex: sem avarias, funcionando perfeitamente)">
+                <button type="button" class="btn-photo-item" onclick="triggerPhotoUpload('${item.id}', '${r.room} - ${item.name}', 'Item / Equipamento')">
+                  📷 Foto
+                </button>
               </div>
+              <div id="photos-strip-${item.id}" class="photos-preview-strip"></div>
             </div>
           `;
         });
@@ -806,10 +1002,7 @@
     function marcarTodosBom() {
       roomsData.forEach(r => {
         r.items.forEach(item => {
-          if (item.id === 'coz-geladeira') {
-            // Geladeira nova mantém Novo
-            return;
-          }
+          if (item.id === 'coz-geladeira') return; // mantém Novo
           const row = document.getElementById(`row-${item.id}`);
           if (row) {
             const btns = row.querySelectorAll('.status-btn');
@@ -823,6 +1016,117 @@
           }
         });
       });
+    }
+
+    // GESTÃO DE FOTOS
+    function triggerPhotoUpload(targetId, label, sub) {
+      currentPhotoTarget = { targetId, label, sub };
+      const fileInput = document.getElementById('hidden-file-input');
+      fileInput.value = '';
+      fileInput.click();
+    }
+
+    document.getElementById('hidden-file-input').addEventListener('change', function(e) {
+      if (!e.target.files || e.target.files.length === 0) return;
+      const file = e.target.files[0];
+      if (!currentPhotoTarget) return;
+
+      compressImage(file, 1200, 0.78).then(dataUrl => {
+        const tid = currentPhotoTarget.targetId;
+        if (!photosStore[tid]) photosStore[tid] = [];
+        
+        photosStore[tid].push({
+          dataUrl: dataUrl,
+          label: currentPhotoTarget.label,
+          sub: currentPhotoTarget.sub
+        });
+
+        renderPhotoThumbnails(tid);
+        updateGlobalPhotosSummary();
+      });
+    });
+
+    function compressImage(file, maxWidth = 1200, quality = 0.78) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotoThumbnails(targetId) {
+      const strip = document.getElementById(`photos-strip-${targetId}`);
+      if (!strip) return;
+      const photos = photosStore[targetId] || [];
+      
+      let html = '';
+      photos.forEach((p, idx) => {
+        html += `
+          <div class="photo-thumb-wrap">
+            <img src="${p.dataUrl}" alt="Foto">
+            <button type="button" class="photo-del-btn" onclick="removePhoto('${targetId}', ${idx})">✕</button>
+          </div>
+        `;
+      });
+      strip.innerHTML = html;
+    }
+
+    function removePhoto(targetId, index) {
+      if (photosStore[targetId]) {
+        photosStore[targetId].splice(index, 1);
+        if (photosStore[targetId].length === 0) {
+          delete photosStore[targetId];
+        }
+        renderPhotoThumbnails(targetId);
+        updateGlobalPhotosSummary();
+      }
+    }
+
+    function updateGlobalPhotosSummary() {
+      let count = 0;
+      Object.keys(photosStore).forEach(k => {
+        count += photosStore[k].length;
+      });
+
+      const card = document.getElementById('card-photos-summary');
+      const countEl = document.getElementById('total-photos-count');
+      const strip = document.getElementById('global-photos-strip');
+
+      countEl.innerText = count;
+      if (count > 0) {
+        card.style.display = 'block';
+        let html = '';
+        Object.keys(photosStore).forEach(k => {
+          photosStore[k].forEach((p, idx) => {
+            html += `
+              <div class="photo-thumb-wrap" title="${p.label}">
+                <img src="${p.dataUrl}">
+                <button type="button" class="photo-del-btn" onclick="removePhoto('${k}', ${idx})">✕</button>
+              </div>
+            `;
+          });
+        });
+        strip.innerHTML = html;
+      } else {
+        card.style.display = 'none';
+      }
     }
 
     function formatarDataBR(val) {
@@ -881,7 +1185,35 @@
       document.getElementById('p-table-p1').innerHTML = t1Html;
       document.getElementById('p-table-p2').innerHTML = t2Html;
 
-      // 3. Abrir caixa de impressão / Salvar como PDF
+      // 3. Montar Relatório Fotográfico (Anexo I)
+      let allPhotos = [];
+      Object.keys(photosStore).forEach(k => {
+        photosStore[k].forEach(p => {
+          allPhotos.push(p);
+        });
+      });
+
+      const photosContainer = document.getElementById('print-photos-container');
+      const photosGrid = document.getElementById('doc-photos-grid');
+
+      if (allPhotos.length > 0) {
+        photosContainer.style.display = 'block';
+        let pGridHtml = '';
+        allPhotos.forEach((photo, idx) => {
+          pGridHtml += `
+            <div class="photo-card-doc">
+              <img src="${photo.dataUrl}" alt="Registro Fotográfico ${idx+1}">
+              <div class="photo-card-caption">${idx+1}. ${photo.label}</div>
+              <div class="photo-card-sub">${photo.sub} • Registrado em 28/11/2026</div>
+            </div>
+          `;
+        });
+        photosGrid.innerHTML = pGridHtml;
+      } else {
+        photosContainer.style.display = 'none';
+      }
+
+      // 4. Abrir caixa de impressão / Salvar como PDF
       window.print();
     }
 
