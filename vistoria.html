@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vistoria Online de Imóvel - NASW Administradora</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Vistoria Online com Fotos - NASW Administradora</title>
 <style>
   :root {
     --primary: #1e3a8a;
@@ -130,41 +133,47 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 20px 0 10px 0;
-      padding-bottom: 6px;
-      border-bottom: 2px solid #e2e8f0;
+      margin: 22px 0 10px 0;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      border-left: 5px solid #1e3a8a;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
     .room-title-text {
-      font-size: 15px;
-      font-weight: 700;
-      color: #1e3a8a;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
     }
     .room-photo-btn {
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px dashed #0284c7;
-      padding: 5px 10px;
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 7px 14px;
       border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      box-shadow: 0 2px 5px rgba(2, 132, 199, 0.3);
+      transition: all 0.2s;
     }
     .room-photo-btn:hover {
-      background: #bae6fd;
+      background: #0369a1;
+      transform: translateY(-1px);
     }
     
     /* ROOM ITEM ROW */
     .room-item-row {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
       border-radius: 8px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
     .room-item-header {
       display: flex;
@@ -175,18 +184,19 @@
       gap: 8px;
     }
     .item-label {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
       color: #0f172a;
     }
     .item-badge {
-      font-size: 10px;
+      font-size: 10.5px;
       background: #dbeafe;
       color: #1d4ed8;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 4px;
-      font-weight: 600;
+      font-weight: 700;
       margin-left: 6px;
+      text-transform: uppercase;
     }
     .status-buttons {
       display: flex;
@@ -196,10 +206,10 @@
     .status-btn {
       border: 1px solid #cbd5e1;
       background: white;
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 4px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       color: #475569;
       transition: all 0.15s ease;
@@ -241,55 +251,63 @@
       display: grid;
       grid-template-columns: 1fr 1.5fr auto;
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 8px;
       align-items: center;
     }
-    @media (max-width: 600px) {
+    @media (max-width: 650px) {
       .item-inputs {
         grid-template-columns: 1fr;
       }
     }
     .item-input {
-      padding: 6px 10px;
+      padding: 8px 10px;
       border: 1px solid #cbd5e1;
       border-radius: 5px;
-      font-size: 12px;
-      background: white;
+      font-size: 12.5px;
+      background: #f8fafc;
       width: 100%;
     }
+    .item-input:focus {
+      background: #fff;
+      border-color: var(--accent);
+      outline: none;
+    }
     .btn-photo-item {
-      background: #f0fdf4;
-      border: 1px solid #86efac;
-      color: #166534;
-      padding: 6px 10px;
-      border-radius: 5px;
-      font-size: 11.5px;
-      font-weight: 600;
+      background: #16a34a;
+      border: none;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       white-space: nowrap;
+      box-shadow: 0 2px 4px rgba(22, 163, 74, 0.25);
+      transition: all 0.2s;
     }
     .btn-photo-item:hover {
-      background: #dcfce7;
+      background: #15803d;
+      transform: translateY(-1px);
     }
     
     /* PHOTO PREVIEW THUMBNAILS */
     .photos-preview-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 10px;
+      margin-top: 10px;
     }
     .photo-thumb-wrap {
       position: relative;
-      width: 76px;
-      height: 76px;
-      border-radius: 6px;
+      width: 85px;
+      height: 85px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid #cbd5e1;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border: 2px solid #3b82f6;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
     .photo-thumb-wrap img {
       width: 100%;
@@ -298,23 +316,26 @@
     }
     .photo-del-btn {
       position: absolute;
-      top: 2px;
-      right: 2px;
-      background: rgba(220, 38, 38, 0.85);
+      top: 3px;
+      right: 3px;
+      background: rgba(220, 38, 38, 0.95);
       color: white;
       border: none;
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      font-size: 10px;
+      font-size: 12px;
+      font-weight: bold;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       line-height: 1;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
     .photo-del-btn:hover {
       background: #dc2626;
+      transform: scale(1.1);
     }
 
     /* ACTIONS BAR */
@@ -334,7 +355,7 @@
       flex-wrap: wrap;
     }
     .btn {
-      padding: 10px 20px;
+      padding: 11px 22px;
       border-radius: 8px;
       font-size: 14px;
       font-weight: 700;
@@ -653,6 +674,12 @@
         <button type="button" class="btn btn-secondary" style="font-size: 11px; padding: 4px 8px;" onclick="marcarTodosBom()">Marcar Todos como Bom</button>
       </div>
 
+      <!-- BANNER EXPLICATIVO DAS FOTOS -->
+      <div style="background: #ecfdf5; border: 1.5px solid #10b981; color: #065f46; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 24px;">📸</span>
+        <span><strong>Como tirar ou anexar fotos:</strong><br>Toque no botão verde <span style="background: #16a34a; color: white; padding: 2px 7px; border-radius: 4px; font-size: 11px;">📸 Foto</span> ao lado de cada móvel/aparelho ou no botão azul <span style="background: #0284c7; color: white; padding: 2px 7px; border-radius: 4px; font-size: 11px;">📸 Foto Geral do Cômodo</span> para fotografar direto com a câmera do celular!</span>
+      </div>
+
       <div id="rooms-container">
         <!-- Renderizado dinamicamente via JavaScript -->
       </div>
@@ -944,7 +971,7 @@
           <div class="room-header-box">
             <span class="room-title-text">${r.icon} ${r.room}</span>
             <button type="button" class="room-photo-btn" onclick="triggerPhotoUpload('${r.id}', 'Visão Geral - ${r.room}', 'Foto do Cômodo')">
-              📷 Foto do Cômodo (+)
+              📸 Foto Geral do Cômodo (+)
             </button>
           </div>
           <div id="photos-strip-${r.id}" class="photos-preview-strip" style="margin-bottom: 10px;"></div>
@@ -972,7 +999,7 @@
                 <input type="text" class="item-input" id="marca-${item.id}" placeholder="${item.isAppliance ? 'Marca, Modelo ou Nº de Série (Ex: Electrolux, Brastemp)' : 'Marca / Material / Detalhe (opcional)'}" value="${item.defaultBrand || ''}">
                 <input type="text" class="item-input" id="obs-${item.id}" placeholder="Observação ou detalhe (Ex: sem avarias, funcionando perfeitamente)">
                 <button type="button" class="btn-photo-item" onclick="triggerPhotoUpload('${item.id}', '${r.room} - ${item.name}', 'Item / Equipamento')">
-                  📷 Foto
+                  📸 Foto
                 </button>
               </div>
               <div id="photos-strip-${item.id}" class="photos-preview-strip"></div>
