@@ -750,6 +750,112 @@
   .btn-logout:hover {
     background: rgba(255,255,255,0.25);
   }
+    /* BOTOES DE GERENCIAR COMODOS E MOVEIS */
+    .btn-action-small {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .btn-action-small:hover {
+      background: #cbd5e1;
+      color: #0f172a;
+    }
+    .btn-add-item {
+      background: #2563eb;
+      color: white;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 2px 4px rgba(37,99,235,0.25);
+      transition: all 0.15s;
+    }
+    .btn-add-item:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+    .btn-delete-small {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      border-radius: 6px;
+      border: 1px solid #fca5a5;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .btn-delete-small:hover {
+      background: #fecaca;
+    }
+    .btn-item-inline-edit {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      color: #475569;
+    }
+    .btn-item-inline-edit:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .btn-item-inline-delete {
+      background: transparent;
+      border: 1px solid #fecaca;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      color: #dc2626;
+    }
+    .btn-item-inline-delete:hover {
+      background: #fee2e2;
+    }
+    .btn-add-room-big {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: white;
+      padding: 13px 26px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.25);
+      transition: all 0.2s;
+    }
+    .btn-add-room-big:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37,99,235,0.35);
+    }
+    .btn-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .btn-chip:hover {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    .doc-obs-box {
+      white-space: pre-wrap !important;
+    }
 </style>
 </head>
 <body class="locked">
@@ -865,13 +971,33 @@
       <div id="rooms-container">
         <!-- Renderizado dinamicamente via JavaScript -->
       </div>
+
+      <!-- BOTÃO ADICIONAR NOVO CÔMODO -->
+      <div style="margin-top: 22px; text-align: center; background: #f8fafc; border: 2px dashed #93c5fd; padding: 22px 15px; border-radius: 12px;">
+        <button type="button" class="btn-add-room-big" onclick="adicionarNovoComodo()">
+          ➕ Adicionar Mais Algum Cômodo à Vistoria
+        </button>
+        <div style="font-size: 12.5px; color: #64748b; margin-top: 8px;">
+          Toque para incluir qualquer novo cômodo (ex: Sacada, Suíte, Escritório, Área Gourmet, Depósito, Garagem 2...)
+        </div>
+      </div>
     </div>
 
     <!-- OBSERVAÇÕES FINAIS -->
     <div class="card">
-      <div class="card-title">3. Observações Gerais e Ressalvas</div>
+      <div class="card-title">3. Observações Gerais, Ressalvas e Cláusulas Finais</div>
+      <div style="margin-bottom: 12px;">
+        <span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 6px;">Sugestões de anotações rápidas (toque para incluir na caixa abaixo):</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <button type="button" class="btn-chip" onclick="adicionarNotaRapida('• Luz e água: Faturas a serem transferidas pela locatária no prazo improrrogável de até 05 dias.')">+ Transferência de Luz/Água</button>
+          <button type="button" class="btn-chip" onclick="adicionarNotaRapida('• Paredes e teto entregues limpos, sem marcas de furos ou umidade aparente.')">+ Pintura Limpa</button>
+          <button type="button" class="btn-chip" onclick="adicionarNotaRapida('• Manutenção da área externa e quintal é de responsabilidade da locatária durante a locação.')">+ Área Externa e Pátio</button>
+          <button type="button" class="btn-chip" onclick="adicionarNotaRapida('• Todos os aparelhos elétricos e eletrodomésticos foram testados e aprovados.')">+ Eletros Testados</button>
+          <button type="button" class="btn-chip" onclick="adicionarNotaRapida('• Fossa séptica entregue totalmente limpa e higienizada.')">+ Fossa Séptica Limpa</button>
+        </div>
+      </div>
       <div class="form-group">
-        <textarea id="f-observacoes" class="form-control" rows="3" placeholder="Insira quaisquer detalhes adicionais sobre o estado do imóvel, pequenas marcas preexistentes ou acordos específicos..."></textarea>
+        <textarea id="f-observacoes" class="form-control" rows="4" placeholder="Insira quaisquer detalhes adicionais sobre o estado do imóvel, marcas preexistentes, inventário de móveis extras ou acordos específicos..."></textarea>
       </div>
     </div>
 
@@ -1162,6 +1288,20 @@
     const photosStore = {};
     let currentPhotoTarget = null;
 
+    // Salva o que o usuário já preencheu nos inputs para nunca perder dados ao adicionar/deletar
+    function salvarEstadoFormulario() {
+      roomsData.forEach(r => {
+        r.items.forEach(item => {
+          const stEl = document.getElementById(`status-${item.id}`);
+          if (stEl) item.currentStatus = stEl.value;
+          const marcaEl = document.getElementById(`marca-${item.id}`);
+          if (marcaEl) item.currentBrand = marcaEl.value;
+          const obsEl = document.getElementById(`obs-${item.id}`);
+          if (obsEl) item.currentObs = obsEl.value;
+        });
+      });
+    }
+
     // Renderiza os campos interativos do formulário
     function renderForm() {
       const container = document.getElementById('rooms-container');
@@ -1169,36 +1309,53 @@
 
       roomsData.forEach(r => {
         html += `
-          <div class="room-header-box">
-            <span class="room-title-text">${r.icon} ${r.room}</span>
-            <button type="button" class="room-photo-btn" onclick="triggerPhotoUpload('${r.id}', 'Visão Geral - ${r.room}', 'Foto do Cômodo')">
-              📸 Foto Geral do Cômodo (+)
-            </button>
+          <div class="room-header-box" id="header-${r.id}">
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span class="room-title-text">${r.icon || '🚪'} ${r.room}</span>
+              <button type="button" class="btn-action-small" onclick="editarComodo('${r.id}')" title="Renomear este cômodo">✏️ Editar Nome</button>
+            </div>
+            <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+              <button type="button" class="room-photo-btn" onclick="triggerPhotoUpload('${r.id}', 'Visão Geral - ${r.room}', 'Foto do Cômodo')">
+                📸 Foto Geral
+              </button>
+              <button type="button" class="btn-add-item" onclick="adicionarItemComodo('${r.id}')" title="Adicionar móvel ou item a este cômodo">
+                ➕ Adicionar Móvel/Item
+              </button>
+              <button type="button" class="btn-delete-small" onclick="excluirComodo('${r.id}')" title="Excluir este cômodo">
+                🗑️ Excluir Cômodo
+              </button>
+            </div>
           </div>
           <div id="photos-strip-${r.id}" class="photos-preview-strip" style="margin-bottom: 10px;"></div>
         `;
         
         r.items.forEach(item => {
+          const curSt = item.currentStatus || item.defaultStatus || 'B';
+          const curMarca = item.currentBrand !== undefined ? item.currentBrand : (item.defaultBrand || '');
+          const curObs = item.currentObs !== undefined ? item.currentObs : '';
+
           html += `
             <div class="room-item-row" id="row-${item.id}">
               <div class="room-item-header">
-                <div>
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                   <span class="item-label">${item.name}</span>
                   ${item.isAppliance ? '<span class="item-badge">Aparelho / Eletro</span>' : ''}
+                  <button type="button" class="btn-item-inline-edit" onclick="editarNomeItem('${r.id}', '${item.id}')" title="Editar nome do item">✏️</button>
+                  <button type="button" class="btn-item-inline-delete" onclick="excluirItemComodo('${r.id}', '${item.id}')" title="Excluir este item">🗑️</button>
                 </div>
                 <div class="status-buttons">
-                  <button type="button" class="status-btn ${item.defaultStatus === 'N' ? 'selected-novo' : ''}" onclick="selectStatus('${item.id}', 'N', this)">N (Novo)</button>
-                  <button type="button" class="status-btn ${item.defaultStatus === 'Ó' ? 'selected-otimo' : ''}" onclick="selectStatus('${item.id}', 'Ó', this)">Ó (Ótimo)</button>
-                  <button type="button" class="status-btn ${item.defaultStatus === 'B' ? 'selected-bom' : ''}" onclick="selectStatus('${item.id}', 'B', this)">B (Bom)</button>
-                  <button type="button" class="status-btn ${item.defaultStatus === 'R' ? 'selected-regular' : ''}" onclick="selectStatus('${item.id}', 'R', this)">R (Regular)</button>
-                  <button type="button" class="status-btn ${item.defaultStatus === 'P' ? 'selected-precario' : ''}" onclick="selectStatus('${item.id}', 'P', this)">P (Precário)</button>
-                  <button type="button" class="status-btn ${item.defaultStatus === 'Q' ? 'selected-danificado' : ''}" onclick="selectStatus('${item.id}', 'Q', this)">Q (Danificado)</button>
+                  <button type="button" class="status-btn ${curSt === 'N' ? 'selected-novo' : ''}" onclick="selectStatus('${item.id}', 'N', this)">N (Novo)</button>
+                  <button type="button" class="status-btn ${curSt === 'Ó' ? 'selected-otimo' : ''}" onclick="selectStatus('${item.id}', 'Ó', this)">Ó (Ótimo)</button>
+                  <button type="button" class="status-btn ${curSt === 'B' ? 'selected-bom' : ''}" onclick="selectStatus('${item.id}', 'B', this)">B (Bom)</button>
+                  <button type="button" class="status-btn ${curSt === 'R' ? 'selected-regular' : ''}" onclick="selectStatus('${item.id}', 'R', this)">R (Regular)</button>
+                  <button type="button" class="status-btn ${curSt === 'P' ? 'selected-precario' : ''}" onclick="selectStatus('${item.id}', 'P', this)">P (Precário)</button>
+                  <button type="button" class="status-btn ${curSt === 'Q' ? 'selected-danificado' : ''}" onclick="selectStatus('${item.id}', 'Q', this)">Q (Danificado)</button>
                 </div>
               </div>
-              <input type="hidden" id="status-${item.id}" value="${item.defaultStatus}">
+              <input type="hidden" id="status-${item.id}" value="${curSt}">
               <div class="item-inputs">
-                <input type="text" class="item-input" id="marca-${item.id}" placeholder="${item.isAppliance ? 'Marca, Modelo ou Nº de Série (Ex: Electrolux, Brastemp)' : 'Marca / Material / Detalhe (opcional)'}" value="${item.defaultBrand || ''}">
-                <input type="text" class="item-input" id="obs-${item.id}" placeholder="Observação ou detalhe (Ex: sem avarias, funcionando perfeitamente)">
+                <input type="text" class="item-input" id="marca-${item.id}" placeholder="${item.isAppliance ? 'Marca, Modelo ou Nº de Série' : 'Marca / Material / Detalhe (opcional)'}" value="${curMarca}">
+                <input type="text" class="item-input" id="obs-${item.id}" placeholder="Observação ou detalhe (Ex: sem avarias, funcionando)" value="${curObs}">
                 <button type="button" class="btn-photo-item" onclick="triggerPhotoUpload('${item.id}', '${r.room} - ${item.name}', 'Item / Equipamento')">
                   📸 Foto
                 </button>
@@ -1210,6 +1367,114 @@
       });
 
       container.innerHTML = html;
+
+      // Re-renderizar miniaturas de fotos existentes
+      Object.keys(photosStore).forEach(tid => {
+        renderPhotoThumbnails(tid);
+      });
+      updateGlobalPhotosSummary();
+    }
+
+    // FUNÇÕES CRUD DE CÔMODOS E MÓVEIS
+    function adicionarNovoComodo() {
+      salvarEstadoFormulario();
+      const nome = prompt("Digite o nome do novo cômodo (ex: Sacada, Suíte, Área Gourmet, Escritório, Depósito, Garagem 2...):");
+      if (!nome || !nome.trim()) return;
+      const nomeLimpo = nome.trim();
+      const id = 'room-' + Date.now();
+      roomsData.push({
+        id: id,
+        room: nomeLimpo,
+        icon: "🚪",
+        page: 2,
+        items: [
+          { id: id + '-geral', name: "Paredes, Piso, Teto e Aberturas", isAppliance: false, defaultStatus: "B", defaultBrand: "" }
+        ]
+      });
+      renderForm();
+      setTimeout(() => {
+        const el = document.getElementById(`header-${id}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    }
+
+    function editarComodo(roomId) {
+      salvarEstadoFormulario();
+      const r = roomsData.find(x => x.id === roomId);
+      if (!r) return;
+      const novoNome = prompt("Editar nome do cômodo:", r.room);
+      if (!novoNome || !novoNome.trim()) return;
+      r.room = novoNome.trim();
+      renderForm();
+    }
+
+    function excluirComodo(roomId) {
+      salvarEstadoFormulario();
+      const idx = roomsData.findIndex(x => x.id === roomId);
+      if (idx === -1) return;
+      const r = roomsData[idx];
+      if (confirm(`Tem certeza que deseja excluir o cômodo "${r.room}" e todos os seus móveis/itens cadastrados?`)) {
+        delete photosStore[r.id];
+        r.items.forEach(it => delete photosStore[it.id]);
+        roomsData.splice(idx, 1);
+        renderForm();
+      }
+    }
+
+    function adicionarItemComodo(roomId) {
+      salvarEstadoFormulario();
+      const r = roomsData.find(x => x.id === roomId);
+      if (!r) return;
+      const nomeItem = prompt(`Adicionar novo item / móvel em "${r.room}" (ex: Cama Box, Ar-Condicionado, Televisão, Cortina, Mesa...):`);
+      if (!nomeItem || !nomeItem.trim()) return;
+      const id = 'item-' + Date.now();
+      r.items.push({
+        id: id,
+        name: nomeItem.trim(),
+        isAppliance: false,
+        defaultStatus: "B",
+        defaultBrand: ""
+      });
+      renderForm();
+      setTimeout(() => {
+        const row = document.getElementById(`row-${id}`);
+        if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    }
+
+    function editarNomeItem(roomId, itemId) {
+      salvarEstadoFormulario();
+      const r = roomsData.find(x => x.id === roomId);
+      if (!r) return;
+      const item = r.items.find(x => x.id === itemId);
+      if (!item) return;
+      const novoNome = prompt("Editar nome do item / móvel:", item.name);
+      if (!novoNome || !novoNome.trim()) return;
+      item.name = novoNome.trim();
+      renderForm();
+    }
+
+    function excluirItemComodo(roomId, itemId) {
+      salvarEstadoFormulario();
+      const r = roomsData.find(x => x.id === roomId);
+      if (!r) return;
+      const idx = r.items.findIndex(x => x.id === itemId);
+      if (idx === -1) return;
+      if (confirm(`Deseja remover "${r.items[idx].name}" de ${r.room}?`)) {
+        delete photosStore[itemId];
+        r.items.splice(idx, 1);
+        renderForm();
+      }
+    }
+
+    function adicionarNotaRapida(texto) {
+      const textarea = document.getElementById('f-observacoes');
+      const cur = textarea.value.trim();
+      if (cur) {
+        textarea.value = cur + '\n' + texto;
+      } else {
+        textarea.value = texto;
+      }
     }
 
     function selectStatus(itemId, status, btn) {
@@ -1376,17 +1641,20 @@
       const obsGeral = document.getElementById('f-observacoes').value.trim();
       document.getElementById('p-observacoes').innerText = obsGeral || 'Imóvel e móveis entregues em perfeita ordem, limpos e sem avarias observadas além do desgaste natural.';
 
-      // 2. Montar tabelas da Página 1 e Página 2
+      // 2. Montar tabelas da Página 1 e Página 2 (distribuição inteligente e dinâmica)
       let t1Html = '';
       let t2Html = '';
 
-      roomsData.forEach(r => {
-        let roomRows = `<tr class="room-sep"><td colspan="9">${r.icon} ${r.room}</td></tr>`;
+      roomsData.forEach((r, idx) => {
+        let roomRows = `<tr class="room-sep"><td colspan="9">${r.icon || '🚪'} ${r.room}</td></tr>`;
 
         r.items.forEach(item => {
-          const st = document.getElementById(`status-${item.id}`).value;
-          const marca = document.getElementById(`marca-${item.id}`).value || '-';
-          const obs = document.getElementById(`obs-${item.id}`).value || 'Sem avarias';
+          const stEl = document.getElementById(`status-${item.id}`);
+          const st = stEl ? stEl.value : (item.currentStatus || item.defaultStatus || 'B');
+          const marcaEl = document.getElementById(`marca-${item.id}`);
+          const marca = (marcaEl ? marcaEl.value : (item.currentBrand || '')) || '-';
+          const obsEl = document.getElementById(`obs-${item.id}`);
+          const obs = (obsEl ? obsEl.value : (item.currentObs || '')) || 'Sem avarias';
 
           roomRows += `
             <tr>
@@ -1403,7 +1671,7 @@
           `;
         });
 
-        if (r.page === 1) {
+        if (idx < 3) {
           t1Html += roomRows;
         } else {
           t2Html += roomRows;
