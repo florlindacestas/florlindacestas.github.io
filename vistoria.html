@@ -534,23 +534,31 @@
       margin-top: 4px;
       min-height: 32px;
     }
+    .doc-sig-box {
+      margin-top: 15px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
     .doc-sig-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 5px;
+      margin-top: 8px;
     }
     .doc-sig-table td {
       width: 50%;
-      padding: 22px 10px 5px 10px;
+      padding: 0 15px 5px 15px;
       text-align: center;
-      vertical-align: top;
-      font-size: 7.6pt;
-      line-height: 1.25;
+      vertical-align: bottom;
+      font-size: 7.8pt;
+      line-height: 1.35;
+    }
+    .doc-sig-space {
+      height: 75px; /* Espaço amplo para carimbo Gov.br ou assinatura manual */
     }
     .doc-sig-line {
-      border-top: 1px solid #0f172a;
-      width: 88%;
-      margin: 0 auto 3px auto;
+      border-top: 1.5px solid #0f172a;
+      width: 90%;
+      margin: 0 auto 5px auto;
     }
     .doc-footer {
       display: flex;
@@ -801,10 +809,14 @@
     <!-- DADOS BÁSICOS -->
     <div class="card">
       <div class="card-title">1. Dados do Imóvel e da Vistoria</div>
-      <div class="form-grid-2">
+      <div class="form-grid-3">
         <div class="form-group">
           <label>Locador</label>
-          <input type="text" class="form-control" id="f-locador" value="NASW ADMINISTRADORA DE BENS LTDA (Rep.: Nedio Luiz Wustru)" readonly>
+          <input type="text" class="form-control" id="f-locador" value="NASW ADMINISTRADORA DE BENS LTDA" readonly>
+        </div>
+        <div class="form-group">
+          <label>Vistoriador Responsável</label>
+          <input type="text" class="form-control" id="f-vistoriador" value="" placeholder="Nome de quem realizou a vistoria">
         </div>
         <div class="form-group">
           <label>Locatária</label>
@@ -909,7 +921,11 @@
         </div>
         <div class="doc-info-card">
           <div class="lbl">Locador</div>
-          <div class="val">NASW ADMINISTRADORA DE BENS LTDA (Rep.: Nedio Luiz Wustru)</div>
+          <div class="val">NASW ADMINISTRADORA DE BENS LTDA</div>
+        </div>
+        <div class="doc-info-card">
+          <div class="lbl">Vistoriador</div>
+          <div class="val" id="p-vistoriador-header">Vistoriador Responsável</div>
         </div>
         <div class="doc-info-card">
           <div class="lbl">Locatária</div>
@@ -993,26 +1009,9 @@
         Nenhuma ressalva adicional.
       </div>
 
-      <div style="font-size: 7.2pt; color: #334155; margin-top: 5px; line-height: 1.25; text-align: justify;">
-        <strong>Declaração de Conformidade:</strong> As partes declaram que vistoriaram conjuntamente o imóvel supra, concordando expressamente com a discriminação dos móveis, fotos anexadas e com o estado de conservação consignado neste laudo. O presente Termo de Vistoria Inicial é parte integrante e indissociável do Contrato de Locação Residencial firmado em 28/11/2026, válido inclusive mediante assinatura eletrônica das partes perante o portal Gov.br.
+      <div id="p2-sig-slot">
+        <!-- Assinaturas alocadas aqui se não houver fotos -->
       </div>
-
-      <table class="doc-sig-table">
-        <tr>
-          <td>
-            <div class="doc-sig-line"></div>
-            <strong>NASW ADMINISTRADORA DE BENS LTDA</strong><br>
-            <span style="font-size: 7pt; color: #475569;">Rep.: Nedio Luiz Wustru (CPF: 484.587.839-91)</span><br>
-            <strong>LOCADOR</strong>
-          </td>
-          <td>
-            <div class="doc-sig-line"></div>
-            <strong>THATIELI BATU URODA</strong><br>
-            <span style="font-size: 7pt; color: #475569;">CPF: 022.283.040-93</span><br>
-            <strong>LOCATÁRIA</strong>
-          </td>
-        </tr>
-      </table>
 
       <div class="doc-footer" style="margin-top: 5px;">
         <span>Vistoria Inicial – NASW Administradora de Bens Ltda / Thatieli Batu Uroda</span>
@@ -1030,11 +1029,40 @@
         <div class="photo-grid-doc" id="doc-photos-grid">
           <!-- Fotos inseridas dinamicamente -->
         </div>
+        <div id="photos-sig-slot">
+          <!-- Assinaturas alocadas aqui ao final de todas as fotos -->
+        </div>
         <div class="doc-footer" style="margin-top: 10px;">
-          <span>Anexo Fotográfico – NASW Administradora de Bens Ltda / Thatieli Batu Uroda</span>
+          <span>Anexo Fotográfico e Encerramento – NASW Administradora de Bens Ltda / Thatieli Batu Uroda</span>
           <span>Anexo I</span>
         </div>
       </div>
+    </div>
+
+    <!-- BLOCO CONSOLIDADO DE ASSINATURAS (POSICIONADO NO FINAL DE TUDO) -->
+    <div id="doc-final-signatures" class="doc-sig-box">
+      <div style="font-size: 7.2pt; color: #334155; margin-top: 10px; line-height: 1.3; text-align: justify;">
+        <strong>Declaração de Conformidade e Encerramento:</strong> As partes declaram que vistoriaram conjuntamente o imóvel supra, concordando expressamente com a discriminação dos cômodos, móveis, equipamentos, registros fotográficos anexados e com o estado de conservação consignado neste laudo. O presente Termo de Vistoria é parte integrante e indissociável do Contrato de Locação Residencial firmado em 28/11/2026, válido inclusive mediante assinatura eletrônica das partes perante o portal Gov.br.
+      </div>
+
+      <table class="doc-sig-table">
+        <tr>
+          <td>
+            <div class="doc-sig-space"></div>
+            <div class="doc-sig-line"></div>
+            <strong id="p-vistoriador-sig-nome" style="font-size: 8.5pt;">VISTORIADOR RESPONSÁVEL</strong><br>
+            <span style="font-size: 7pt; color: #475569;">Vistoriador • NASW Administradora de Bens</span><br>
+            <strong style="color: #1e3a8a;">VISTORIADOR</strong>
+          </td>
+          <td>
+            <div class="doc-sig-space"></div>
+            <div class="doc-sig-line"></div>
+            <strong id="p-locataria-sig-nome" style="font-size: 8.5pt;">THATIELI BATU URODA</strong><br>
+            <span style="font-size: 7pt; color: #475569;">CPF: 022.283.040-93</span><br>
+            <strong style="color: #1e3a8a;">LOCATÁRIA</strong>
+          </td>
+        </tr>
+      </table>
     </div>
   </div>
 
@@ -1396,6 +1424,21 @@
       const photosContainer = document.getElementById('print-photos-container');
       const photosGrid = document.getElementById('doc-photos-grid');
 
+      // Atualizar nomes no cabeçalho e assinaturas
+      const vNome = (document.getElementById('f-vistoriador').value || '').trim();
+      const vistoriadorFinal = vNome ? vNome.toUpperCase() : 'VISTORIADOR RESPONSÁVEL';
+      document.getElementById('p-vistoriador-sig-nome').innerText = vistoriadorFinal;
+      const vHeader = document.getElementById('p-vistoriador-header');
+      if (vHeader) vHeader.innerText = vNome ? vNome : 'Vistoriador Responsável';
+
+      const locNome = (document.getElementById('f-locataria').value || '').trim();
+      const locClean = locNome.split('(')[0].trim().toUpperCase();
+      document.getElementById('p-locataria-sig-nome').innerText = locClean || 'THATIELI BATU URODA';
+
+      const sigBlock = document.getElementById('doc-final-signatures');
+      const p2Slot = document.getElementById('p2-sig-slot');
+      const photosSlot = document.getElementById('photos-sig-slot');
+
       if (allPhotos.length > 0) {
         photosContainer.style.display = 'block';
         let pGridHtml = '';
@@ -1409,8 +1452,17 @@
           `;
         });
         photosGrid.innerHTML = pGridHtml;
+
+        // Mover assinaturas para o final de tudo (inclusive de todas as fotos)
+        photosSlot.innerHTML = '';
+        photosSlot.appendChild(sigBlock);
+        p2Slot.innerHTML = '<div style="font-size: 7.5pt; color: #64748b; font-style: italic; margin-top: 12px; text-align: center; border: 1px dashed #cbd5e1; padding: 6px; border-radius: 4px;">(Declaração de conformidade e assinaturas consolidadas ao final do Anexo Fotográfico, na conclusão deste laudo)</div>';
       } else {
         photosContainer.style.display = 'none';
+        // Se não houver fotos, assinaturas ficam no final da Página 2
+        photosSlot.innerHTML = '';
+        p2Slot.innerHTML = '';
+        p2Slot.appendChild(sigBlock);
       }
 
       // 4. Abrir caixa de impressão / Salvar como PDF
