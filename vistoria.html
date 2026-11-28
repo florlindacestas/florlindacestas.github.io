@@ -1017,9 +1017,9 @@
         </button>
       </div>
       <div>
-        <a href="https://www.gov.br/governodigital/pt-br/assinatura-eletronica" target="_blank" class="btn btn-success">
-          🖊️ Assinar no Gov.br
-        </a>
+        <button type="button" class="btn btn-success" onclick="abrirAppGovBr()" title="Abrir o aplicativo Gov.br no celular para assinar o documento">
+          📱 Abrir App Gov.br (Assinar)
+        </button>
       </div>
     </div>
   </div>
@@ -1627,6 +1627,31 @@
       const p = val.split('-');
       if (p.length === 3) return `${p[2]}/${p[1]}/${p[0]}`;
       return val;
+    }
+
+        // Abertura do aplicativo oficial Gov.br no celular (ou Assinador ITI Web no PC)
+    function abrirAppGovBr() {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const isAndroid = /android/i.test(ua);
+      const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      const assinadorWeb = "https://assinador.iti.br/";
+
+      if (isAndroid) {
+        // Abre o app Gov.br no Android pelo Chrome Intent; se não tiver instalado, abre o assinador web
+        window.location.href = "intent://#Intent;scheme=meugovbr;package=br.gov.meugovbr;S.browser_fallback_url=" + encodeURIComponent(assinadorWeb) + ";end";
+      } else if (isIOS) {
+        // Tenta abrir o app Gov.br no iPhone/iPad
+        const now = Date.now();
+        window.location.href = "meugovbr://";
+        setTimeout(() => {
+          if (Date.now() - now < 2200) {
+            window.location.href = assinadorWeb;
+          }
+        }, 1500);
+      } else {
+        // No Computador (Desktop), abre diretamente o portal de assinatura eletrônica do Gov.br
+        window.open(assinadorWeb, "_blank");
+      }
     }
 
     function gerarEImprimirPDF() {
