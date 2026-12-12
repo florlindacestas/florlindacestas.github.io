@@ -358,7 +358,8 @@
 
         const ADMIN_UIDS = new Set([
             'TzTFIRf1C6WPfQekQgeC1vGi8KS2',
-            '98qz01xFPoW6iyMJEaD1GBPfAeM2'
+            '98qz01xFPoW6iyMJEaD1GBPfAeM2',
+            '4JINJvcYyKVuKZZqq8bi1iWwEeg1'
         ]);
 
         let auth = null;
@@ -396,7 +397,11 @@
                     ? firebase.auth.Auth.Persistence.LOCAL
                     : firebase.auth.Auth.Persistence.SESSION;
                 await auth.setPersistence(persistence);
-                await auth.signInWithEmailAndPassword(email, password);
+                const cred = await auth.signInWithEmailAndPassword(email, password);
+                if (!ADMIN_UIDS.has(cred.user.uid)) {
+                    await auth.signOut();
+                    throw new Error('Esta conta não possui acesso administrativo');
+                }
             } catch (e) {
                 err.textContent = (e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential' || e.code === 'auth/user-not-found')
                     ? 'Usuário ou senha incorretos'
@@ -531,7 +536,7 @@
         }
 
         async function loadAnalytics() {
-            if (!auth || !auth.currentUser) return;
+            if (!auth || !auth.currentUser || !ADMIN_UIDS.has(auth.currentUser.uid)) return;
             const note = document.getElementById('last-updated');
             note.textContent = 'Atualizando...';
             try {
@@ -663,7 +668,7 @@
 
         if (auth) {
             auth.onAuthStateChanged(user => {
-                if (user) {
+                if (user && ADMIN_UIDS.has(user.uid)) {
                     document.getElementById('login-screen').style.display = 'none';
                     document.getElementById('app-shell').style.display = 'block';
                     loadAnalytics();
