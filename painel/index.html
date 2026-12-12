@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florlinda • Painel de Acessos e Conversões</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <style>
+        :root {
+            --pink: #D9828B;
+            --pink-light: #F3C9C8;
+            --pink-dark: #B85F6B;
+            --green: #78977A;
+            --green-dark: #55745B;
+            --cream: #FFF9F3;
+            --brown: #5A3C43;
+            --brown-light: #8B6C6D;
+            --white: #ffffff;
+            --border: #EFE2DD;
+            --shadow: 0 4px 18px rgba(90, 60, 67, 0.08);
+            --radius: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--brown);
+            min-height: 100vh;
+        }
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #FFF9F3 0%, #F8E5E1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 390px;
+            background: var(--white);
+            border-radius: 22px;
+            padding: 36px 28px;
+            box-shadow: 0 12px 35px rgba(90, 60, 67, 0.14);
+            text-align: center;
+        }
+        .login-card img { width: 110px; margin-bottom: 14px; }
+        .login-card h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--brown);
+            margin-bottom: 6px;
+        }
+        .login-card p.sub { font-size: 0.85rem; color: var(--brown-light); margin-bottom: 22px; }
+        .field { text-align: left; margin-bottom: 14px; }
+        .field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: var(--brown); }
+        .field input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+        }
+        .field input:focus { border-color: var(--pink); }
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            color: var(--brown-light);
+            margin-bottom: 18px;
+            cursor: pointer;
+        }
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+        .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+        .login-error { color: #c0392b; font-size: 0.82rem; margin-top: 12px; display: none; }
+
+        .app-shell { display: none; padding-bottom: 48px; }
+        .topbar {
+            background: linear-gradient(135deg, var(--pink-dark), var(--pink));
+            color: var(--white);
+            padding: 20px 24px;
+            box-shadow: var(--shadow);
+        }
+        .topbar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .brand h1 { font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+        .brand p { font-size: 0.82rem; opacity: 0.92; }
+        .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .top-btn {
+            background: rgba(255,255,255,0.18);
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.32);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+        }
+        .top-btn:hover { background: rgba(255,255,255,0.28); }
+
+        .container { max-width: 1180px; margin: 22px auto 0; padding: 0 18px; }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .period-group { display: flex; flex-wrap: wrap; gap: 8px; }
+        .period-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1.5px solid var(--border);
+            background: var(--white);
+            color: var(--brown);
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+        .period-btn.active {
+            background: var(--pink-dark);
+            border-color: var(--pink-dark);
+            color: var(--white);
+        }
+        .status-note { font-size: 0.78rem; color: var(--brown-light); }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .kpi-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .kpi-label { font-size: 0.8rem; color: var(--brown-light); font-weight: 500; margin-bottom: 6px; }
+        .kpi-value { font-size: 1.9rem; font-weight: 700; color: var(--brown); line-height: 1.15; }
+        .kpi-sub { font-size: 0.78rem; color: var(--green-dark); margin-top: 6px; font-weight: 500; }
+        .kpi-card.whatsapp { border-left: 5px solid #25D366; }
+        .kpi-card.pink { border-left: 5px solid var(--pink-dark); }
+        .kpi-card.green { border-left: 5px solid var(--green); }
+        .kpi-card.gold { border-left: 5px solid #D4A857; }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            margin-bottom: 14px;
+            color: var(--brown);
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+        th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid #F3EAE6; }
+        th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--brown-light); font-weight: 600; }
+        td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .bar-wrap { width: 100%; background: #F5ECE9; border-radius: 999px; height: 7px; margin-top: 4px; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, var(--pink), var(--pink-dark)); border-radius: 999px; }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 165px;
+            padding-top: 16px;
+            overflow-x: auto;
+        }
+        .chart-col {
+            flex: 1;
+            min-width: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            height: 100%;
+            justify-content: flex-end;
+        }
+        .chart-pair { display: flex; align-items: flex-end; gap: 3px; height: 115px; }
+        .bar-v { width: 10px; background: var(--pink); border-radius: 4px 4px 0 0; min-height: 3px; }
+        .bar-w { width: 10px; background: #25D366; border-radius: 4px 4px 0 0; min-height: 0; }
+        .chart-lbl { font-size: 0.68rem; color: var(--brown-light); white-space: nowrap; }
+        .legend { display: flex; gap: 16px; font-size: 0.78rem; color: var(--brown-light); margin-top: 10px; }
+        .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+        .b-page { background: #F8E5E1; color: var(--pink-dark); }
+        .b-prod { background: #EEF4EE; color: var(--green-dark); }
+        .b-cart { background: #FFF4DC; color: #8A6116; }
+        .b-wa { background: #DCFCE7; color: #166534; }
+        .empty { text-align: center; padding: 24px 10px; color: var(--brown-light); font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div id="login-screen" class="login-overlay">
+        <div class="login-card">
+            <img src="../img/logo.png" alt="Florlinda">
+            <h1>Painel de Acessos</h1>
+            <p class="sub">Entre com seu usuário e senha administrativos</p>
+            <div class="field">
+                <label for="login-user">Usuário ou E-mail</label>
+                <input type="text" id="login-user" placeholder="admin ou seu@email.com" autocomplete="username">
+            </div>
+            <div class="field">
+                <label for="login-pass">Senha</label>
+                <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+            </div>
+            <label class="remember">
+                <input type="checkbox" id="login-remember" checked> Lembrar login neste aparelho
+            </label>
+            <button id="login-button" class="btn-primary" onclick="doLogin()">Entrar</button>
+            <p id="login-error" class="login-error"></p>
+        </div>
+    </div>
+
+    <div id="app-shell" class="app-shell">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="brand">
+                    <h1>Florlinda • Acessos &amp; WhatsApp</h1>
+                    <p>Monitoramento de visitas, origens, produtos mais vistos e vendas no WhatsApp</p>
+                </div>
+                <div class="top-actions">
+                    <button class="top-btn" onclick="loadAnalytics()">Atualizar</button>
+                    <a class="top-btn" href="../app-pedidos.html">Painel de Pedidos</a>
+                    <button class="top-btn" onclick="doLogout()">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="filters">
+                <div class="period-group" id="period-buttons">
+                    <button class="period-btn" data-days="1" onclick="setDays(1, this)">Hoje</button>
+                    <button class="period-btn" data-days="7" onclick="setDays(7, this)">7 dias</button>
+                    <button class="period-btn active" data-days="30" onclick="setDays(30, this)">30 dias</button>
+                    <button class="period-btn" data-days="90" onclick="setDays(90, this)">90 dias</button>
+                    <button class="period-btn" data-days="0" onclick="setDays(0, this)">Tudo</button>
+                </div>
+                <div id="last-updated" class="status-note">Carregando...</div>
+            </div>
+
+            <section class="kpi-grid">
+                <div class="kpi-card pink">
+                    <div class="kpi-label">Quantidade de Acessos</div>
+                    <div class="kpi-value" id="kpi-visits">0</div>
+                    <div class="kpi-sub" id="kpi-unique">0 visitantes únicos</div>
+                </div>
+                <div class="kpi-card gold">
+                    <div class="kpi-label">Itens Visualizados / Carrinho</div>
+                    <div class="kpi-value" id="kpi-views">0</div>
+                    <div class="kpi-sub" id="kpi-cart">0 adições ao carrinho</div>
+                </div>
+                <div class="kpi-card whatsapp">
+                    <div class="kpi-label">Contato pelo WhatsApp</div>
+                    <div class="kpi-value" id="kpi-wa-total">0</div>
+                    <div class="kpi-sub" id="kpi-wa-split">0 finalizações • 0 cliques diretos</div>
+                </div>
+                <div class="kpi-card green">
+                    <div class="kpi-label">Taxa de Conversão WhatsApp</div>
+                    <div class="kpi-value" id="kpi-conv">0%</div>
+                    <div class="kpi-sub" id="kpi-value">R$ 0,00 em pedidos enviados</div>
+                </div>
+            </section>
+
+            <section class="card" style="margin-bottom:22px;">
+                <h2>Evolução Diária de Acessos e Contatos no WhatsApp</h2>
+                <div id="daily-chart" class="chart-bars"></div>
+                <div class="legend">
+                    <span><span class="dot" style="background:var(--pink);"></span>Acessos</span>
+                    <span><span class="dot" style="background:#25D366;"></span>Contatos WhatsApp</span>
+                </div>
+            </section>
+
+            <section class="panel-grid">
+                <div class="card">
+                    <h2>De onde são os acessos (Origem / Campanha)</h2>
+                    <div id="sources-box"></div>
+                </div>
+                <div class="card">
+                    <h2>Localização dos Acessos</h2>
+                    <div id="locations-box"></div>
+                </div>
+            </section>
+
+            <section class="panel-grid">
+                <div class="card">
+                    <h2>Itens Mais Acessados</h2>
+                    <div id="products-box"></div>
+                </div>
+                <div class="card">
+                    <h2>Últimos Eventos na Loja</h2>
+                    <div id="recent-box"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCx5-kXjh2JKR3ws79sJ-2Fm5NMXvbXq8s",
+            authDomain: "florlinda-184ec.firebaseapp.com",
+            databaseURL: "https://florlinda-184ec-default-rtdb.firebaseio.com",
+            projectId: "florlinda-184ec",
+            storageBucket: "florlinda-184ec.appspot.com",
+            messagingSenderId: "667525922025",
+            appId: "1:667525922025:web:c075c18ce185f24608c478"
+        };
+
+        const ADMIN_UIDS = new Set([
+            'TzTFIRf1C6WPfQekQgeC1vGi8KS2',
+            '98qz01xFPoW6iyMJEaD1GBPfAeM2'
+        ]);
+
+        let auth = null;
+        try {
+            firebase.initializeApp(firebaseConfig);
+            auth = firebase.auth();
+        } catch (e) {
+            console.error('Firebase Auth indisponível:', e);
+        }
+
+        let currentDays = 30;
+
+        function fmtMoney(v) {
+            return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function escHtml(s) {
+            return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        }
+
+        async function doLogin() {
+            let email = document.getElementById('login-user').value.trim();
+            if (email && !email.includes('@')) {
+                email = email + '@florlindacestas.com';
+            }
+            const password = document.getElementById('login-pass').value;
+            const btn = document.getElementById('login-button');
+            const err = document.getElementById('login-error');
+            err.style.display = 'none';
+            btn.disabled = true;
+            btn.textContent = 'Entrando...';
+            try {
+                if (!auth) throw new Error('Autenticação indisponível');
+                const persistence = document.getElementById('login-remember').checked
+                    ? firebase.auth.Auth.Persistence.LOCAL
+                    : firebase.auth.Auth.Persistence.SESSION;
+                await auth.setPersistence(persistence);
+                await auth.signInWithEmailAndPassword(email, password);
+            } catch (e) {
+                err.textContent = (e.code === 'auth/wrong-password' || e.code === 'auth/invalid-credential' || e.code === 'auth/user-not-found')
+                    ? 'Usuário ou senha incorretos'
+                    : (e.message || 'Não foi possível entrar');
+                err.style.display = 'block';
+                document.getElementById('login-pass').value = '';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Entrar';
+            }
+        }
+
+        async function doLogout() {
+            if (auth) await auth.signOut();
+        }
+
+        function setDays(days, btn) {
+            currentDays = days;
+            document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            loadAnalytics();
+        }
+
+        const FIREBASE_RTDB_URL = 'https://florlinda-184ec-default-rtdb.firebaseio.com';
+
+        function aggregateEvents(rawMap, days) {
+            const events = Object.values(rawMap || {}).filter(Boolean);
+            const now = new Date();
+            let cutoffMs = 0;
+            if (days > 0) {
+                const start = new Date(now);
+                start.setHours(0, 0, 0, 0);
+                start.setDate(start.getDate() - (days - 1));
+                cutoffMs = start.getTime();
+            }
+
+            const filtered = events.filter(ev => {
+                if (!cutoffMs) return true;
+                const t = Date.parse(ev.created_at || '');
+                return !isNaN(t) && t >= cutoffMs;
+            });
+
+            let totalVisits = 0;
+            const uniqueSet = new Set();
+            let productViews = 0;
+            let addToCart = 0;
+            let waClicks = 0;
+            let waCheckouts = 0;
+            let estValue = 0;
+
+            const srcMap = {};
+            const locMap = {};
+            const prodMap = {};
+            const dayMap = {};
+
+            filtered.forEach(ev => {
+                const type = ev.event_type || '';
+                const src = (ev.source || 'Direto').trim() || 'Direto';
+                const med = ev.medium || '';
+                const camp = ev.campaign || '';
+                const city = (ev.city || '').trim() || 'Não identificada';
+                const region = ev.region || '';
+                const country = ev.country || '';
+                const day = ev.created_at
+                    ? new Date(ev.created_at).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+                    : '';
+
+                if (type === 'pageview') {
+                    totalVisits++;
+                    if (ev.session_id) uniqueSet.add(ev.session_id);
+                } else if (type === 'product_view') {
+                    productViews++;
+                } else if (type === 'add_to_cart') {
+                    addToCart++;
+                } else if (type === 'whatsapp_click') {
+                    waClicks++;
+                } else if (type === 'whatsapp_checkout') {
+                    waCheckouts++;
+                    estValue += Number(ev.order_value || 0);
+                }
+
+                const sKey = `${src}||${med}||${camp}`;
+                if (!srcMap[sKey]) srcMap[sKey] = { source: src, medium: med, campaign: camp, visits: 0, whatsapp_contacts: 0 };
+                if (type === 'pageview') srcMap[sKey].visits++;
+                if (type === 'whatsapp_click' || type === 'whatsapp_checkout') srcMap[sKey].whatsapp_contacts++;
+
+                const lKey = `${city}||${region}||${country}`;
+                if (!locMap[lKey]) locMap[lKey] = { city, region, country, visits: 0, whatsapp_contacts: 0 };
+                if (type === 'pageview') locMap[lKey].visits++;
+                if (type === 'whatsapp_click' || type === 'whatsapp_checkout') locMap[lKey].whatsapp_contacts++;
+
+                if ((type === 'product_view' || type === 'add_to_cart') && ev.product_name) {
+                    const pName = ev.product_name;
+                    if (!prodMap[pName]) prodMap[pName] = { product_name: pName, views: 0, cart_adds: 0, total_interactions: 0 };
+                    if (type === 'product_view') prodMap[pName].views++;
+                    if (type === 'add_to_cart') prodMap[pName].cart_adds++;
+                    prodMap[pName].total_interactions++;
+                }
+
+                if (day) {
+                    if (!dayMap[day]) dayMap[day] = { day, visits: 0, whatsapp_contacts: 0 };
+                    if (type === 'pageview') dayMap[day].visits++;
+                    if (type === 'whatsapp_click' || type === 'whatsapp_checkout') dayMap[day].whatsapp_contacts++;
+                }
+            });
+
+            const totalWa = waClicks + waCheckouts;
+            const conv = totalVisits > 0 ? Math.round((totalWa / totalVisits) * 1000) / 10 : 0;
+
+            return {
+                days,
+                summary: {
+                    total_visits: totalVisits,
+                    unique_visitors: uniqueSet.size || totalVisits,
+                    product_views: productViews,
+                    add_to_cart: addToCart,
+                    whatsapp_clicks: waClicks,
+                    whatsapp_checkouts: waCheckouts,
+                    total_whatsapp_contacts: totalWa,
+                    conversion_rate: conv,
+                    estimated_checkout_value: Math.round(estValue * 100) / 100
+                },
+                sources: Object.values(srcMap).sort((a, b) => b.visits - a.visits || b.whatsapp_contacts - a.whatsapp_contacts).slice(0, 20),
+                locations: Object.values(locMap).sort((a, b) => b.visits - a.visits).slice(0, 20),
+                top_products: Object.values(prodMap).sort((a, b) => b.total_interactions - a.total_interactions || b.views - a.views).slice(0, 20),
+                daily: Object.values(dayMap).sort((a, b) => a.day.localeCompare(b.day)),
+                recent_events: filtered
+                    .slice()
+                    .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))
+                    .slice(0, 25)
+            };
+        }
+
+        async function loadAnalytics() {
+            if (!auth || !auth.currentUser) return;
+            const note = document.getElementById('last-updated');
+            note.textContent = 'Atualizando...';
+            try {
+                const token = await auth.currentUser.getIdToken();
+                const fbRes = await fetch(`${FIREBASE_RTDB_URL}/site_events.json?auth=${encodeURIComponent(token)}`);
+                if (fbRes.ok) {
+                    const raw = await fbRes.json();
+                    renderReport(aggregateEvents(raw, currentDays));
+                    note.textContent = 'Atualizado via Firebase às ' + new Date().toLocaleTimeString('pt-BR');
+                    return;
+                }
+                const localRes = await fetch(`/api/analytics?days=${currentDays}`, {
+                    headers: { 'X-Admin-UID': auth.currentUser.uid }
+                });
+                if (!localRes.ok) throw new Error('Firebase HTTP ' + fbRes.status);
+                const data = await localRes.json();
+                renderReport(data);
+                note.textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR');
+            } catch (e) {
+                console.error(e);
+                note.textContent = 'Erro ao carregar dados: ' + e.message;
+            }
+        }
+
+        function renderReport(data) {
+            const s = data.summary || {};
+            document.getElementById('kpi-visits').textContent = s.total_visits || 0;
+            document.getElementById('kpi-unique').textContent = `${s.unique_visitors || 0} visitantes únicos`;
+            document.getElementById('kpi-views').textContent = s.product_views || 0;
+            document.getElementById('kpi-cart').textContent = `${s.add_to_cart || 0} adições ao carrinho`;
+            document.getElementById('kpi-wa-total').textContent = s.total_whatsapp_contacts || 0;
+            document.getElementById('kpi-wa-split').textContent = `${s.whatsapp_checkouts || 0} finalizações • ${s.whatsapp_clicks || 0} cliques diretos`;
+            document.getElementById('kpi-conv').textContent = `${s.conversion_rate || 0}%`;
+            document.getElementById('kpi-value').textContent = `${fmtMoney(s.estimated_checkout_value)} em pedidos enviados`;
+
+            renderDailyChart(data.daily || []);
+            renderSources(data.sources || []);
+            renderLocations(data.locations || []);
+            renderTopProducts(data.top_products || []);
+            renderRecentEvents(data.recent_events || []);
+        }
+
+        function renderDailyChart(daily) {
+            const box = document.getElementById('daily-chart');
+            if (!daily.length) {
+                box.innerHTML = '<div class="empty" style="width:100%;">Nenhum acesso registrado neste período ainda.</div>';
+                return;
+            }
+            const maxVal = Math.max(1, ...daily.map(d => Math.max(d.visits || 0, d.whatsapp_contacts || 0)));
+            box.innerHTML = daily.map(d => {
+                const hV = Math.max(4, Math.round(((d.visits || 0) / maxVal) * 110));
+                const hW = d.whatsapp_contacts ? Math.max(4, Math.round((d.whatsapp_contacts / maxVal) * 110)) : 0;
+                const label = d.day.slice(5).split('-').reverse().join('/');
+                return `
+                    <div class="chart-col" title="${d.day}: ${d.visits} acessos, ${d.whatsapp_contacts} WhatsApp">
+                        <div class="chart-pair">
+                            <div class="bar-v" style="height:${hV}px"></div>
+                            <div class="bar-w" style="height:${hW}px"></div>
+                        </div>
+                        <div class="chart-lbl">${label}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSources(rows) {
+            const box = document.getElementById('sources-box');
+            if (!rows.length) { box.innerHTML = '<div class="empty">Sem dados de origem ainda.</div>'; return; }
+            box.innerHTML = `<table><thead><tr><th>Origem</th><th>Campanha</th><th class="num">Acessos</th><th class="num">WhatsApp</th></tr></thead><tbody>` +
+                rows.map(r => `<tr>
+                    <td><strong>${escHtml(r.source)}</strong>${r.medium ? ` <span style="color:var(--brown-light);font-size:0.75rem;">(${escHtml(r.medium)})</span>` : ''}</td>
+                    <td>${escHtml(r.campaign || '—')}</td>
+                    <td class="num">${r.visits}</td>
+                    <td class="num"><strong>${r.whatsapp_contacts}</strong></td>
+                </tr>`).join('') + `</tbody></table>`;
+        }
+
+        function renderLocations(rows) {
+            const box = document.getElementById('locations-box');
+            if (!rows.length) { box.innerHTML = '<div class="empty">Sem dados de localização ainda.</div>'; return; }
+            box.innerHTML = `<table><thead><tr><th>Cidade / Região</th><th class="num">Acessos</th><th class="num">WhatsApp</th></tr></thead><tbody>` +
+                rows.map(r => {
+                    const place = [r.city, r.region, r.country].filter(Boolean).join(' • ') || 'Não identificada';
+                    return `<tr><td>${escHtml(place)}</td><td class="num">${r.visits}</td><td class="num"><strong>${r.whatsapp_contacts}</strong></td></tr>`;
+                }).join('') + `</tbody></table>`;
+        }
+
+        function renderTopProducts(rows) {
+            const box = document.getElementById('products-box');
+            if (!rows.length) { box.innerHTML = '<div class="empty">Nenhum item visualizado ainda.</div>'; return; }
+            const maxInt = Math.max(1, ...rows.map(r => r.total_interactions || 0));
+            box.innerHTML = `<table><thead><tr><th>Produto</th><th class="num">Visto</th><th class="num">Carrinho</th></tr></thead><tbody>` +
+                rows.map(r => {
+                    const pct = Math.round(((r.total_interactions || 0) / maxInt) * 100);
+                    return `<tr>
+                        <td>
+                            <div><strong>${escHtml(r.product_name)}</strong></div>
+                            <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
+                        </td>
+                        <td class="num">${r.views}</td>
+                        <td class="num"><strong>${r.cart_adds}</strong></td>
+                    </tr>`;
+                }).join('') + `</tbody></table>`;
+        }
+
+        function renderRecentEvents(rows) {
+            const box = document.getElementById('recent-box');
+            if (!rows.length) { box.innerHTML = '<div class="empty">Sem eventos recentes.</div>'; return; }
+            const labels = {
+                pageview: ['Acesso', 'b-page'],
+                product_view: ['Viu item', 'b-prod'],
+                add_to_cart: ['Carrinho', 'b-cart'],
+                whatsapp_click: ['WhatsApp', 'b-wa'],
+                whatsapp_checkout: ['Finalizou WhatsApp', 'b-wa']
+            };
+            box.innerHTML = `<table><thead><tr><th>Hora</th><th>Ação</th><th>Detalhe</th><th>Origem</th></tr></thead><tbody>` +
+                rows.map(r => {
+                    const [lbl, cls] = labels[r.event_type] || [r.event_type, 'b-page'];
+                    const dt = (r.created_at || '').slice(11, 16) + ' ' + (r.created_at || '').slice(8, 10) + '/' + (r.created_at || '').slice(5, 7);
+                    const detail = r.product_name ? escHtml(r.product_name) : (r.order_value ? fmtMoney(r.order_value) : '—');
+                    return `<tr>
+                        <td style="white-space:nowrap;font-size:0.75rem;color:var(--brown-light);">${dt}</td>
+                        <td><span class="badge ${cls}">${lbl}</span></td>
+                        <td>${detail}</td>
+                        <td style="font-size:0.78rem;">${escHtml(r.source || 'Direto')}</td>
+                    </tr>`;
+                }).join('') + `</tbody></table>`;
+        }
+
+        if (auth) {
+            auth.onAuthStateChanged(user => {
+                if (user) {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('app-shell').style.display = 'block';
+                    loadAnalytics();
+                } else {
+                    document.getElementById('login-screen').style.display = 'flex';
+                    document.getElementById('app-shell').style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
