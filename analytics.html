@@ -421,21 +421,139 @@
             loadAnalytics();
         }
 
+        const FIREBASE_RTDB_URL = 'https://florlinda-184ec-default-rtdb.firebaseio.com';
+
+        function aggregateEvents(rawMap, days) {
+            const events = Object.values(rawMap || {}).filter(Boolean);
+            const now = new Date();
+            let cutoffMs = 0;
+            if (days > 0) {
+                const start = new Date(now);
+                start.setHours(0, 0, 0, 0);
+                start.setDate(start.getDate() - (days - 1));
+                cutoffMs = start.getTime();
+            }
+
+            const filtered = events.filter(ev => {
+                if (!cutoffMs) return true;
+                const t = Date.parse(ev.created_at || '');
+                return !isNaN(t) && t >= cutoffMs;
+            });
+
+            let totalVisits = 0;
+            const uniqueSet = new Set();
+            let productViews = 0;
+            let addToCart = 0;
+            let waClicks = 0;
+            let waCheckouts = 0;
+            let estValue = 0;
+
+            const srcMap = {};
+            const locMap = {};
+            const prodMap = {};
+            const dayMap = {};
+
+            filtered.forEach(ev => {
+                const type = ev.event_type || '';
+                const src = (ev.source || 'Direto').trim() || 'Direto';
+                const med = ev.medium || '';
+                const camp = ev.campaign || '';
+                const city = (ev.city || '').trim() || 'Não identificada';
+                const region = ev.region || '';
+                const country = ev.country || '';
+                const day = ev.created_at
+                    ? new Date(ev.created_at).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+                    : '';
+
+                if (type === 'pageview') {
+                    totalVisits++;
+                    if (ev.session_id) uniqueSet.add(ev.session_id);
+                } else if (type === 'product_view') {
+                    productViews++;
+                } else if (type === 'add_to_cart') {
+                    addToCart++;
+                } else if (type === 'whatsapp_click') {
+                    waClicks++;
+                } else if (type === 'whatsapp_checkout') {
+                    waCheckouts++;
+                    estValue += Number(ev.order_value || 0);
+                }
+
+                const sKey = `${src}||${med}||${camp}`;
+                if (!srcMap[sKey]) srcMap[sKey] = { source: src, medium: med, campaign: camp, visits: 0, whatsapp_contacts: 0 };
+                if (type === 'pageview') srcMap[sKey].visits++;
+                if (type === 'whatsapp_click' || type === 'whatsapp_checkout') srcMap[sKey].whatsapp_contacts++;
+
+                const lKey = `${city}||${region}||${country}`;
+                if (!locMap[lKey]) locMap[lKey] = { city, region, country, visits: 0, whatsapp_contacts: 0 };
+                if (type === 'pageview') locMap[lKey].visits++;
+                if (type === 'whatsapp_click' || type === 'whatsapp_checkout') locMap[lKey].whatsapp_contacts++;
+
+                if ((type === 'product_view' || type === 'add_to_cart') && ev.product_name) {
+                    const pName = ev.product_name;
+                    if (!prodMap[pName]) prodMap[pName] = { product_name: pName, views: 0, cart_adds: 0, total_interactions: 0 };
+                    if (type === 'product_view') prodMap[pName].views++;
+                    if (type === 'add_to_cart') prodMap[pName].cart_adds++;
+                    prodMap[pName].total_interactions++;
+                }
+
+                if (day) {
+                    if (!dayMap[day]) dayMap[day] = { day, visits: 0, whatsapp_contacts: 0 };
+                    if (type === 'pageview') dayMap[day].visits++;
+                    if (type === 'whatsapp_click' || type === 'whatsapp_checkout') dayMap[day].whatsapp_contacts++;
+                }
+            });
+
+            const totalWa = waClicks + waCheckouts;
+            const conv = totalVisits > 0 ? Math.round((totalWa / totalVisits) * 1000) / 10 : 0;
+
+            return {
+                days,
+                summary: {
+                    total_visits: totalVisits,
+                    unique_visitors: uniqueSet.size || totalVisits,
+                    product_views: productViews,
+                    add_to_cart: addToCart,
+                    whatsapp_clicks: waClicks,
+                    whatsapp_checkouts: waCheckouts,
+                    total_whatsapp_contacts: totalWa,
+                    conversion_rate: conv,
+                    estimated_checkout_value: Math.round(estValue * 100) / 100
+                },
+                sources: Object.values(srcMap).sort((a, b) => b.visits - a.visits || b.whatsapp_contacts - a.whatsapp_contacts).slice(0, 20),
+                locations: Object.values(locMap).sort((a, b) => b.visits - a.visits).slice(0, 20),
+                top_products: Object.values(prodMap).sort((a, b) => b.total_interactions - a.total_interactions || b.views - a.views).slice(0, 20),
+                daily: Object.values(dayMap).sort((a, b) => a.day.localeCompare(b.day)),
+                recent_events: filtered
+                    .slice()
+                    .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')))
+                    .slice(0, 25)
+            };
+        }
+
         async function loadAnalytics() {
             if (!auth || !auth.currentUser || !ADMIN_UIDS.has(auth.currentUser.uid)) return;
             const note = document.getElementById('last-updated');
             note.textContent = 'Atualizando...';
             try {
-                const res = await fetch(`/api/analytics?days=${currentDays}`, {
+                const token = await auth.currentUser.getIdToken();
+                const fbRes = await fetch(`${FIREBASE_RTDB_URL}/site_events.json?auth=${encodeURIComponent(token)}`);
+                if (fbRes.ok) {
+                    const raw = await fbRes.json();
+                    renderReport(aggregateEvents(raw, currentDays));
+                    note.textContent = 'Atualizado via Firebase às ' + new Date().toLocaleTimeString('pt-BR');
+                    return;
+                }
+                const localRes = await fetch(`/api/analytics?days=${currentDays}`, {
                     headers: { 'X-Admin-UID': auth.currentUser.uid }
                 });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const data = await res.json();
+                if (!localRes.ok) throw new Error('Firebase HTTP ' + fbRes.status);
+                const data = await localRes.json();
                 renderReport(data);
                 note.textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR');
             } catch (e) {
                 console.error(e);
-                note.textContent = 'Erro ao carregar dados (' + e.message + ')';
+                note.textContent = 'Erro ao carregar dados: ' + e.message;
             }
         }
 

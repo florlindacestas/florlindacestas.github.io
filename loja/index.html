@@ -2214,8 +2214,9 @@
             caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(()=>{});
         }
 
-        // Rastreamento interno (painel de acessos e conversões WhatsApp)
+        // Rastreamento interno (Firebase RTDB + API local)
         const TRACK_API_URL = '/api/track';
+        const FIREBASE_TRACK_URL = 'https://florlinda-184ec-default-rtdb.firebaseio.com/site_events.json';
         function getVisitorSessionId() {
             try {
                 let sid = sessionStorage.getItem('florlinda_sid');
@@ -2264,22 +2265,36 @@
             }
         }
 
-        function trackSiteEvent(eventType, extra = {}) {
+        let geoPromise = null;
+        function getVisitorGeo() {
             try {
-                const attr = getTrafficAttribution();
-                const payload = JSON.stringify(Object.assign({
-                    event_type: eventType,
-                    session_id: getVisitorSessionId(),
-                    source: attr.source,
-                    medium: attr.medium,
-                    campaign: attr.campaign,
-                    referrer: attr.referrer
-                }, extra));
+                const cached = sessionStorage.getItem('florlinda_geo');
+                if (cached) return Promise.resolve(JSON.parse(cached));
+            } catch (e) {}
+            if (!geoPromise) {
+                geoPromise = Promise.race([
+                    fetch('https://ipapi.co/json/').then(r => r.ok ? r.json() : {}).then(g => {
+                        const geo = {
+                            city: g.city || '',
+                            region: g.region_code || g.region || '',
+                            country: g.country_name || g.country || ''
+                        };
+                        try { sessionStorage.setItem('florlinda_geo', JSON.stringify(geo)); } catch (e) {}
+                        return geo;
+                    }).catch(() => ({ city: '', region: '', country: '' })),
+                    new Promise(res => setTimeout(() => res({ city: '', region: '', country: '' }), 1500))
+                ]);
+            }
+            return geoPromise;
+        }
+
+        function postTrackingPayload(url, payload) {
+            try {
                 if (navigator.sendBeacon) {
                     const blob = new Blob([payload], { type: 'application/json' });
-                    if (navigator.sendBeacon(TRACK_API_URL, blob)) return;
+                    if (navigator.sendBeacon(url, blob)) return;
                 }
-                fetch(TRACK_API_URL, {
+                fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: payload,
@@ -2288,7 +2303,32 @@
             } catch (e) {}
         }
 
-        trackSiteEvent('pageview');
+        function trackSiteEvent(eventType, extra = {}) {
+            try {
+                const attr = getTrafficAttribution();
+                let geo = { city: '', region: '', country: '' };
+                try {
+                    const cached = sessionStorage.getItem('florlinda_geo');
+                    if (cached) geo = JSON.parse(cached);
+                } catch (e) {}
+                const payload = JSON.stringify(Object.assign({
+                    created_at: new Date().toISOString(),
+                    event_type: eventType,
+                    session_id: getVisitorSessionId(),
+                    source: attr.source,
+                    medium: attr.medium,
+                    campaign: attr.campaign,
+                    referrer: attr.referrer,
+                    city: geo.city,
+                    region: geo.region,
+                    country: geo.country
+                }, extra));
+                postTrackingPayload(FIREBASE_TRACK_URL, payload);
+                postTrackingPayload(TRACK_API_URL, payload);
+            } catch (e) {}
+        }
+
+        getVisitorGeo().then(() => trackSiteEvent('pageview'));
 
         // Rastreamento de conversão WhatsApp
         document.addEventListener('click', function(e) {
