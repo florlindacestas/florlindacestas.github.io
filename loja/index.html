@@ -2290,12 +2290,10 @@
 
         function postTrackingPayload(url, payload) {
             try {
-                if (navigator.sendBeacon) {
-                    const blob = new Blob([payload], { type: 'application/json' });
-                    if (navigator.sendBeacon(url, blob)) return;
-                }
                 fetch(url, {
                     method: 'POST',
+                    mode: 'cors',
+                    credentials: 'omit',
                     headers: { 'Content-Type': 'application/json' },
                     body: payload,
                     keepalive: true
