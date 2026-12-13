@@ -548,10 +548,19 @@
                     note.textContent = 'Atualizado via Firebase às ' + new Date().toLocaleTimeString('pt-BR');
                     return;
                 }
+                const fbErrBody = await fbRes.text().catch(() => '');
                 const localRes = await fetch(`/api/analytics?days=${currentDays}`, {
                     headers: { 'X-Admin-UID': auth.currentUser.uid }
                 });
-                if (!localRes.ok) throw new Error('Firebase HTTP ' + fbRes.status);
+                if (!localRes.ok) {
+                    if (fbErrBody.includes('Missing appcheck token')) {
+                        throw new Error('App Check ativado no Realtime Database (desative a imposição no Firebase Console)');
+                    }
+                    if (fbRes.status === 401 || fbRes.status === 403) {
+                        throw new Error('Permissão negada no nó site_events do Firebase (adicione a regra de leitura/escrita)');
+                    }
+                    throw new Error('Firebase HTTP ' + fbRes.status);
+                }
                 const data = await localRes.json();
                 renderReport(data);
                 note.textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR');
