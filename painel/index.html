@@ -664,7 +664,17 @@
             box.innerHTML = `<table><thead><tr><th>Hora</th><th>Ação</th><th>Detalhe</th><th>Origem</th></tr></thead><tbody>` +
                 rows.map(r => {
                     const [lbl, cls] = labels[r.event_type] || [r.event_type, 'b-page'];
-                    const dt = (r.created_at || '').slice(11, 16) + ' ' + (r.created_at || '').slice(8, 10) + '/' + (r.created_at || '').slice(5, 7);
+                    let dt = '—';
+                    if (r.created_at) {
+                        const dObj = new Date(r.created_at);
+                        if (!isNaN(dObj.getTime())) {
+                            const hora = dObj.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+                            const dia = dObj.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit' });
+                            dt = `${hora} ${dia}`;
+                        } else {
+                            dt = r.created_at.slice(11, 16) + ' ' + r.created_at.slice(8, 10) + '/' + r.created_at.slice(5, 7);
+                        }
+                    }
                     const detail = r.product_name ? escHtml(r.product_name) : (r.order_value ? fmtMoney(r.order_value) : '—');
                     return `<tr>
                         <td style="white-space:nowrap;font-size:0.75rem;color:var(--brown-light);">${dt}</td>
