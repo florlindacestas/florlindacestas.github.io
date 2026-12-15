@@ -622,7 +622,10 @@
 
     <script>
         async function doLogin() {
-            const email = document.getElementById('login-user').value.trim();
+            let email = document.getElementById('login-user').value.trim();
+            if (email && !email.includes('@')) {
+                email = email + '@florlindacestas.com';
+            }
             const password = document.getElementById('login-pass').value;
             const button = document.getElementById('login-button');
             const error = document.getElementById('login-error');
@@ -1339,7 +1342,8 @@
         const LOCAL_API_URL = '/api/data';
         const ADMIN_UIDS = new Set([
             'TzTFIRf1C6WPfQekQgeC1vGi8KS2',
-            '98qz01xFPoW6iyMJEaD1GBPfAeM2'
+            '98qz01xFPoW6iyMJEaD1GBPfAeM2',
+            '4JINJvcYyKVuKZZqq8bi1iWwEeg1'
         ]);
         const COLLECTIONS = ['orders', 'products', 'clients', 'finance', 'drivers', 'deliveries'];
 
