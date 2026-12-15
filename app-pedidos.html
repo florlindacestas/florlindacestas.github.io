@@ -1393,13 +1393,11 @@
         }
 
         async function firebaseRequest(path, options = {}) {
-            await getAuthToken();
-            const cleanPath = path.split('?')[0].replace(/\.json$/, '');
-            const url = cleanPath ? `${LOCAL_API_URL}/${cleanPath}` : LOCAL_API_URL;
-            const headers = Object.assign({}, options.headers, {
-                'X-Admin-UID': auth.currentUser.uid
-            });
-            return fetch(url, Object.assign({}, options, { headers }));
+            const token = await getAuthToken();
+            const normalizedPath = path.startsWith('/') ? path.slice(1) : path;
+            const separator = normalizedPath.includes('?') ? '&' : '?';
+            const url = `${firebaseConfig.databaseURL}/${normalizedPath}${separator}auth=${encodeURIComponent(token)}`;
+            return fetch(url, options);
         }
 
         let backupPromise = null;
