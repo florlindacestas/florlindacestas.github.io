@@ -601,6 +601,38 @@
             background: #f0f0f0;
             color: #888;
         }
+
+        /* PAINEL DE ACESSOS & WHATSAPP */
+        .an-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+        .an-periods { display: flex; flex-wrap: wrap; gap: 6px; }
+        .an-pbtn { padding: 6px 12px; border-radius: 999px; border: 1.5px solid #ead8d2; background: #fff; color: #5A3C43; font-size: 0.78rem; font-weight: 500; cursor: pointer; font-family: 'Poppins', sans-serif; }
+        .an-pbtn.active { background: #B85F6B; border-color: #B85F6B; color: #fff; }
+        .an-note { font-size: 0.75rem; color: #8B6C6D; }
+        .an-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 14px; }
+        .an-kpi { background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #f0e4e0; border-left: 4px solid #D9828B; }
+        .an-kpi.wa { border-left-color: #25D366; }
+        .an-kpi.gr { border-left-color: #78977A; }
+        .an-kpi.gd { border-left-color: #D4A857; }
+        .an-klbl { font-size: 0.74rem; color: #8B6C6D; margin-bottom: 4px; }
+        .an-kval { font-size: 1.45rem; font-weight: 700; color: #5A3C43; line-height: 1.15; }
+        .an-ksub { font-size: 0.72rem; color: #55745B; margin-top: 4px; font-weight: 500; }
+        .an-chart { display: flex; align-items: flex-end; gap: 6px; height: 140px; padding-top: 12px; overflow-x: auto; }
+        .an-col { flex: 1; min-width: 24px; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+        .an-pair { display: flex; align-items: flex-end; gap: 2px; height: 95px; }
+        .an-bv { width: 9px; background: #D9828B; border-radius: 3px 3px 0 0; min-height: 3px; }
+        .an-bw { width: 9px; background: #25D366; border-radius: 3px 3px 0 0; min-height: 0; }
+        .an-lbl { font-size: 0.65rem; color: #8B6C6D; white-space: nowrap; }
+        .an-tbl { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .an-tbl th, .an-tbl td { text-align: left; padding: 7px 5px; border-bottom: 1px solid #f3eae6; }
+        .an-tbl th { font-size: 0.7rem; text-transform: uppercase; color: #8B6C6D; }
+        .an-tbl td.num, .an-tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .an-barw { width: 100%; background: #f5ece9; border-radius: 999px; height: 6px; margin-top: 3px; overflow: hidden; }
+        .an-barf { height: 100%; background: linear-gradient(90deg, #D9828B, #B85F6B); border-radius: 999px; }
+        .an-badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.68rem; font-weight: 600; }
+        .an-bp { background: #F8E5E1; color: #B85F6B; }
+        .an-bi { background: #EEF4EE; color: #55745B; }
+        .an-bc { background: #FFF4DC; color: #8A6116; }
+        .an-bwg { background: #DCFCE7; color: #166534; }
     </style>
 </head>
 <body>
@@ -610,7 +642,7 @@
             <div style="font-size:3rem;margin-bottom:10px;">🌸</div>
             <h2 style="font-family:'Playfair Display',serif;color:#6a5a4a;margin-bottom:5px;">Florlinda</h2>
             <p style="color:#8a7a6a;font-size:0.85rem;margin-bottom:25px;">Arranjos e Cestas</p>
-            <input type="email" id="login-user" placeholder="E-mail" value="bittencourtab@gmail.com" autocomplete="username" style="width:100%;padding:12px 15px;border:2px solid #fdd5e7;border-radius:10px;font-size:0.95rem;margin-bottom:12px;outline:none;font-family:'Poppins',sans-serif;">
+            <input type="text" id="login-user" placeholder="admin ou seu@email.com" value="admin" autocomplete="username" style="width:100%;padding:12px 15px;border:2px solid #fdd5e7;border-radius:10px;font-size:0.95rem;margin-bottom:12px;outline:none;font-family:'Poppins',sans-serif;">
             <input type="password" id="login-pass" placeholder="Senha" style="width:100%;padding:12px 15px;border:2px solid #fdd5e7;border-radius:10px;font-size:0.95rem;margin-bottom:8px;outline:none;font-family:'Poppins',sans-serif;" onkeydown="if(event.key==='Enter')doLogin()">
             <label style="display:flex;align-items:center;gap:6px;font-size:0.8rem;color:#8a7a6a;margin-bottom:20px;cursor:pointer;">
                 <input type="checkbox" id="login-remember" checked> Lembrar login
@@ -671,7 +703,7 @@
             </a>
         </div>
         <div style="margin-top:10px;text-align:center;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
-            <a href="painel/" style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.4);padding:5px 15px;border-radius:15px;font-size:0.75rem;text-decoration:none;">Acessos &amp; WhatsApp</a>
+            <button onclick="showPage('analytics', document.getElementById('nav-analytics'))" style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.4);padding:5px 15px;border-radius:15px;font-size:0.75rem;cursor:pointer;">Acessos &amp; WhatsApp</button>
             <button onclick="doLogout()" style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.4);padding:5px 15px;border-radius:15px;font-size:0.75rem;cursor:pointer;">Sair</button>
         </div>
     </div>
@@ -877,6 +909,71 @@
         </button>
     </div>
 
+    <!-- PÁGINA DE ACESSOS & WHATSAPP -->
+    <div class="page" id="page-analytics">
+        <div class="an-filters">
+            <div class="an-periods">
+                <button class="an-pbtn" onclick="setAnalyticsDays(1, this)">Hoje</button>
+                <button class="an-pbtn" onclick="setAnalyticsDays(7, this)">7 dias</button>
+                <button class="an-pbtn active" onclick="setAnalyticsDays(30, this)">30 dias</button>
+                <button class="an-pbtn" onclick="setAnalyticsDays(90, this)">90 dias</button>
+                <button class="an-pbtn" onclick="setAnalyticsDays(0, this)">Tudo</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <span id="an-updated" class="an-note">Pronto</span>
+                <button class="an-pbtn" onclick="loadSiteAnalytics()">Atualizar</button>
+            </div>
+        </div>
+
+        <div class="an-kpis">
+            <div class="an-kpi">
+                <div class="an-klbl">Quantidade de Acessos</div>
+                <div class="an-kval" id="an-visits">0</div>
+                <div class="an-ksub" id="an-unique">0 visitantes únicos</div>
+            </div>
+            <div class="an-kpi gd">
+                <div class="an-klbl">Itens Vistos / Carrinho</div>
+                <div class="an-kval" id="an-views">0</div>
+                <div class="an-ksub" id="an-cart">0 no carrinho</div>
+            </div>
+            <div class="an-kpi wa">
+                <div class="an-klbl">Contato no WhatsApp</div>
+                <div class="an-kval" id="an-wa">0</div>
+                <div class="an-ksub" id="an-wa-split">0 finalizações • 0 cliques</div>
+            </div>
+            <div class="an-kpi gr">
+                <div class="an-klbl">Conversão WhatsApp</div>
+                <div class="an-kval" id="an-conv">0%</div>
+                <div class="an-ksub" id="an-val">R$ 0,00 em pedidos</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Evolução Diária (Acessos x WhatsApp)</div>
+            <div id="an-chart" class="an-chart"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">De onde são os acessos (Origem / Campanha)</div>
+            <div id="an-sources"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Localização dos Acessos</div>
+            <div id="an-locations"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Itens Mais Acessados</div>
+            <div id="an-products"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Últimos Eventos na Loja</div>
+            <div id="an-recent"></div>
+        </div>
+    </div>
+
     <!-- NAVEGAÇÃO -->
     <nav class="nav">
         <button class="nav-item active" onclick="showPage('home', this)">
@@ -902,6 +999,10 @@
         <button class="nav-item" onclick="showPage('finance', this)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
             Financeiro
+        </button>
+        <button class="nav-item" id="nav-analytics" onclick="showPage('analytics', this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Acessos
         </button>
     </nav>
 
@@ -1689,8 +1790,180 @@
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.getElementById('page-' + page).classList.add('active');
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            btn.classList.add('active');
+            if (btn) btn.classList.add('active');
+            if (page === 'analytics') {
+                loadSiteAnalytics();
+                return;
+            }
             refreshAll();
+        }
+
+        let analyticsDays = 30;
+        function setAnalyticsDays(days, btn) {
+            analyticsDays = days;
+            document.querySelectorAll('.an-pbtn').forEach(b => {
+                if (['Hoje','7 dias','30 dias','90 dias','Tudo'].includes(b.textContent)) b.classList.remove('active');
+            });
+            if (btn) btn.classList.add('active');
+            loadSiteAnalytics();
+        }
+
+        function anEsc(s) {
+            return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+        }
+
+        function aggregateSiteEvents(rawMap, days) {
+            const events = Object.values(rawMap || {}).filter(Boolean);
+            let cutoffMs = 0;
+            if (days > 0) {
+                const start = new Date();
+                start.setHours(0, 0, 0, 0);
+                start.setDate(start.getDate() - (days - 1));
+                cutoffMs = start.getTime();
+            }
+            const filtered = events.filter(ev => {
+                if (!cutoffMs) return true;
+                const t = Date.parse(ev.created_at || '');
+                return !isNaN(t) && t >= cutoffMs;
+            });
+
+            let totalVisits = 0, productViews = 0, addToCart = 0, waClicks = 0, waCheckouts = 0, estValue = 0;
+            const uniqueSet = new Set();
+            const srcMap = {}, locMap = {}, prodMap = {}, dayMap = {};
+
+            filtered.forEach(ev => {
+                const type = ev.event_type || '';
+                const src = (ev.source || 'Direto').trim() || 'Direto';
+                const med = ev.medium || '';
+                const camp = ev.campaign || '';
+                const city = (ev.city || '').trim() || 'Não identificada';
+                const region = ev.region || '';
+                const country = ev.country || '';
+                const day = ev.created_at
+                    ? new Date(ev.created_at).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
+                    : '';
+
+                if (type === 'pageview') { totalVisits++; if (ev.session_id) uniqueSet.add(ev.session_id); }
+                else if (type === 'product_view') productViews++;
+                else if (type === 'add_to_cart') addToCart++;
+                else if (type === 'whatsapp_click') waClicks++;
+                else if (type === 'whatsapp_checkout') { waCheckouts++; estValue += Number(ev.order_value || 0); }
+
+                const sKey = `${src}||${med}||${camp}`;
+                if (!srcMap[sKey]) srcMap[sKey] = { source: src, medium: med, campaign: camp, visits: 0, wa: 0 };
+                if (type === 'pageview') srcMap[sKey].visits++;
+                if (type === 'whatsapp_click' || type === 'whatsapp_checkout') srcMap[sKey].wa++;
+
+                const lKey = `${city}||${region}||${country}`;
+                if (!locMap[lKey]) locMap[lKey] = { city, region, country, visits: 0, wa: 0 };
+                if (type === 'pageview') locMap[lKey].visits++;
+                if (type === 'whatsapp_click' || type === 'whatsapp_checkout') locMap[lKey].wa++;
+
+                if ((type === 'product_view' || type === 'add_to_cart') && ev.product_name) {
+                    const pn = ev.product_name;
+                    if (!prodMap[pn]) prodMap[pn] = { name: pn, views: 0, cart: 0, total: 0 };
+                    if (type === 'product_view') prodMap[pn].views++;
+                    if (type === 'add_to_cart') prodMap[pn].cart++;
+                    prodMap[pn].total++;
+                }
+
+                if (day) {
+                    if (!dayMap[day]) dayMap[day] = { day, visits: 0, wa: 0 };
+                    if (type === 'pageview') dayMap[day].visits++;
+                    if (type === 'whatsapp_click' || type === 'whatsapp_checkout') dayMap[day].wa++;
+                }
+            });
+
+            const totalWa = waClicks + waCheckouts;
+            const conv = totalVisits > 0 ? Math.round((totalWa / totalVisits) * 1000) / 10 : 0;
+            return {
+                totalVisits, unique: uniqueSet.size || totalVisits, productViews, addToCart,
+                waClicks, waCheckouts, totalWa, conv, estValue,
+                sources: Object.values(srcMap).sort((a, b) => b.visits - a.visits || b.wa - a.wa).slice(0, 20),
+                locations: Object.values(locMap).sort((a, b) => b.visits - a.visits).slice(0, 20),
+                products: Object.values(prodMap).sort((a, b) => b.total - a.total || b.views - a.views).slice(0, 20),
+                daily: Object.values(dayMap).sort((a, b) => a.day.localeCompare(b.day)),
+                recent: filtered.slice().sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))).slice(0, 25)
+            };
+        }
+
+        async function loadSiteAnalytics() {
+            if (!auth || !auth.currentUser || !ADMIN_UIDS.has(auth.currentUser.uid)) return;
+            const note = document.getElementById('an-updated');
+            note.textContent = 'Atualizando...';
+            try {
+                const res = await firebaseRequest('site_events.json');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const raw = await res.json();
+                const d = aggregateSiteEvents(raw, analyticsDays);
+
+                document.getElementById('an-visits').textContent = d.totalVisits;
+                document.getElementById('an-unique').textContent = `${d.unique} visitantes únicos`;
+                document.getElementById('an-views').textContent = d.productViews;
+                document.getElementById('an-cart').textContent = `${d.addToCart} no carrinho`;
+                document.getElementById('an-wa').textContent = d.totalWa;
+                document.getElementById('an-wa-split').textContent = `${d.waCheckouts} finalizações • ${d.waClicks} cliques`;
+                document.getElementById('an-conv').textContent = `${d.conv}%`;
+                document.getElementById('an-val').textContent = `${Number(d.estValue || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} em pedidos`;
+
+                const chartBox = document.getElementById('an-chart');
+                if (!d.daily.length) {
+                    chartBox.innerHTML = '<div class="an-note" style="padding:16px 0;">Nenhum acesso neste período ainda.</div>';
+                } else {
+                    const maxV = Math.max(1, ...d.daily.map(x => Math.max(x.visits, x.wa)));
+                    chartBox.innerHTML = d.daily.map(x => {
+                        const hv = Math.max(4, Math.round((x.visits / maxV) * 90));
+                        const hw = x.wa ? Math.max(4, Math.round((x.wa / maxV) * 90)) : 0;
+                        const lbl = x.day.slice(5).split('-').reverse().join('/');
+                        return `<div class="an-col" title="${x.day}: ${x.visits} acessos, ${x.wa} WhatsApp"><div class="an-pair"><div class="an-bv" style="height:${hv}px"></div><div class="an-bw" style="height:${hw}px"></div></div><div class="an-lbl">${lbl}</div></div>`;
+                    }).join('');
+                }
+
+                document.getElementById('an-sources').innerHTML = d.sources.length
+                    ? `<table class="an-tbl"><thead><tr><th>Origem</th><th>Campanha</th><th class="num">Acessos</th><th class="num">Whats</th></tr></thead><tbody>` +
+                      d.sources.map(r => `<tr><td><strong>${anEsc(r.source)}</strong></td><td>${anEsc(r.campaign || '—')}</td><td class="num">${r.visits}</td><td class="num"><strong>${r.wa}</strong></td></tr>`).join('') + `</tbody></table>`
+                    : '<div class="an-note">Sem dados de origem ainda.</div>';
+
+                document.getElementById('an-locations').innerHTML = d.locations.length
+                    ? `<table class="an-tbl"><thead><tr><th>Cidade / Região</th><th class="num">Acessos</th><th class="num">Whats</th></tr></thead><tbody>` +
+                      d.locations.map(r => {
+                          const p = [r.city, r.region, r.country].filter(Boolean).join(' • ') || 'Não identificada';
+                          return `<tr><td>${anEsc(p)}</td><td class="num">${r.visits}</td><td class="num"><strong>${r.wa}</strong></td></tr>`;
+                      }).join('') + `</tbody></table>`
+                    : '<div class="an-note">Sem dados de localização ainda.</div>';
+
+                const maxP = Math.max(1, ...d.products.map(p => p.total));
+                document.getElementById('an-products').innerHTML = d.products.length
+                    ? `<table class="an-tbl"><thead><tr><th>Produto</th><th class="num">Visto</th><th class="num">Carr.</th></tr></thead><tbody>` +
+                      d.products.map(p => {
+                          const pct = Math.round((p.total / maxP) * 100);
+                          return `<tr><td><strong>${anEsc(p.name)}</strong><div class="an-barw"><div class="an-barf" style="width:${pct}%"></div></div></td><td class="num">${p.views}</td><td class="num"><strong>${p.cart}</strong></td></tr>`;
+                      }).join('') + `</tbody></table>`
+                    : '<div class="an-note">Nenhum item visualizado ainda.</div>';
+
+                const labels = { pageview:['Acesso','an-bp'], product_view:['Viu item','an-bi'], add_to_cart:['Carrinho','an-bc'], whatsapp_click:['WhatsApp','an-bwg'], whatsapp_checkout:['Finalizou','an-bwg'] };
+                document.getElementById('an-recent').innerHTML = d.recent.length
+                    ? `<table class="an-tbl"><thead><tr><th>Hora</th><th>Ação</th><th>Detalhe</th><th>Origem</th></tr></thead><tbody>` +
+                      d.recent.map(r => {
+                          const [lbl, cls] = labels[r.event_type] || [r.event_type, 'an-bp'];
+                          let dt = '—';
+                          if (r.created_at) {
+                              const o = new Date(r.created_at);
+                              if (!isNaN(o.getTime())) {
+                                  dt = o.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }) + ' ' +
+                                       o.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit' });
+                              }
+                          }
+                          const det = r.product_name ? anEsc(r.product_name) : (r.order_value ? Number(r.order_value).toLocaleString('pt-BR', { style:'currency', currency:'BRL' }) : '—');
+                          return `<tr><td style="white-space:nowrap;font-size:0.72rem;color:#8B6C6D;">${dt}</td><td><span class="an-badge ${cls}">${lbl}</span></td><td>${det}</td><td style="font-size:0.74rem;">${anEsc(r.source || 'Direto')}</td></tr>`;
+                      }).join('') + `</tbody></table>`
+                    : '<div class="an-note">Sem eventos recentes.</div>';
+
+                note.textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR');
+            } catch (e) {
+                console.error(e);
+                note.textContent = 'Erro: ' + e.message;
+            }
         }
 
         // MODAIS
@@ -3734,6 +4007,9 @@
                 try { seedProducts(); } catch(e) { console.error('Seed:', e); }
                 try { requestNotificationPermission(); } catch(e) {}
                 startOrderListener();
+                if (location.hash === '#acessos') {
+                    showPage('analytics', document.getElementById('nav-analytics'));
+                }
             } catch (error) {
                 adminAppStarted = false;
                 console.error('Erro ao carregar dados:', error);
