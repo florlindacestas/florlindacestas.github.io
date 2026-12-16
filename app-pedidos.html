@@ -117,18 +117,20 @@
         }
 
         .nav-item {
+            flex: 1;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 6px 12px;
+            padding: 6px 2px;
             border: none;
             background: none;
             color: var(--text-light);
-            font-size: 0.65em;
+            font-size: 0.6em;
             cursor: pointer;
             transition: all 0.2s;
-            border-radius: 12px;
-            min-width: 60px;
+            border-radius: 10px;
+            white-space: nowrap;
         }
 
         .nav-item.active {
@@ -137,9 +139,9 @@
         }
 
         .nav-item svg {
-            width: 24px;
-            height: 24px;
-            margin-bottom: 4px;
+            width: 20px;
+            height: 20px;
+            margin-bottom: 3px;
         }
 
         .card {
@@ -608,8 +610,8 @@
         .an-pbtn { padding: 6px 12px; border-radius: 999px; border: 1.5px solid #ead8d2; background: #fff; color: #5A3C43; font-size: 0.78rem; font-weight: 500; cursor: pointer; font-family: 'Poppins', sans-serif; }
         .an-pbtn.active { background: #B85F6B; border-color: #B85F6B; color: #fff; }
         .an-note { font-size: 0.75rem; color: #8B6C6D; }
-        .an-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 14px; }
-        .an-kpi { background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #f0e4e0; border-left: 4px solid #D9828B; }
+        .an-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+        .an-kpi { background: #fff; border-radius: 14px; padding: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #f0e4e0; border-left: 4px solid #D9828B; min-width: 0; }
         .an-kpi.wa { border-left-color: #25D366; }
         .an-kpi.gr { border-left-color: #78977A; }
         .an-kpi.gd { border-left-color: #D4A857; }
@@ -1561,12 +1563,12 @@
                 if (generation !== authGeneration || !auth.currentUser || !ADMIN_UIDS.has(auth.currentUser.uid)) return false;
                 const [o, p, c, f, d, de, schemaVersion] = results;
                 if (schemaVersion !== 2) throw new Error('Migração do banco por ID ainda não concluída');
-                data.orders = o ? Object.values(o) : [];
-                data.products = p ? Object.values(p) : [];
-                data.clients = c ? Object.values(c) : [];
-                data.finance = f ? Object.values(f) : [];
-                data.drivers = d ? Object.values(d) : [];
-                data.deliveries = de ? Object.values(de) : [];
+                data.orders = o ? Object.values(o).filter(Boolean) : [];
+                data.products = p ? Object.values(p).filter(Boolean) : [];
+                data.clients = c ? Object.values(c).filter(Boolean) : [];
+                data.finance = f ? Object.values(f).filter(Boolean) : [];
+                data.drivers = d ? Object.values(d).filter(Boolean) : [];
+                data.deliveries = de ? Object.values(de).filter(Boolean) : [];
                 persistedData = cloneData(data);
                 lastOrderCount = data.orders.length;
                 dataLoaded = true;
