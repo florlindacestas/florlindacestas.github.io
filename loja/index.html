@@ -433,6 +433,7 @@
             z-index: 1;
         }
         .modal-img {
+            position: relative;
             width: 100%;
             height: 320px;
             padding: 14px;
@@ -450,6 +451,47 @@
             border-radius: 16px;
             box-shadow: 0 4px 16px rgba(0,0,0,0.08);
         }
+        .slide-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.88);
+            color: var(--brown);
+            border: 1px solid rgba(0,0,0,0.12);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .slide-btn:hover { background: #fff; }
+        .slide-btn.prev { left: 8px; }
+        .slide-btn.next { right: 8px; }
+        .slide-dots {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 3;
+            background: rgba(255,255,255,0.75);
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+        .slide-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(90,60,67,0.3);
+        }
+        .slide-dot.active { background: var(--pink-dark); }
         .modal-body { padding: 25px; }
         .modal-body h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--brown); }
         .modal-body .price { font-size: 1.4rem; color: #1F6F43; font-weight: 700; margin-bottom: 15px; }
@@ -1781,7 +1823,7 @@
             price: p[1],
             category: p[2],
             emoji: p[3],
-            image: `../img/produtos/${p[4]}?v=limpa6`,
+            image: `../img/produtos/${p[4]}?v=limpa7`,
             description: LOCAL_DETAILS[p[2]],
             order: index + 1
         }));
@@ -1961,6 +2003,40 @@
             return PRODUCT_DETAILS[product.name] || product.description || LOCAL_DETAILS[getCategory(product)] || 'Consulte a composição deste presente pelo WhatsApp.';
         }
 
+        function getProductImages(product) {
+            if (product.name === 'Cesta Kids') {
+                return [
+                    '../img/produtos/cesta-kids.png?v=limpa7',
+                    '../img/produtos/cesta-kids-2.png?v=limpa7'
+                ];
+            }
+            const single = getProductImage(product);
+            return single ? [single] : [];
+        }
+
+        let modalImages = [];
+        let modalSlideIdx = 0;
+
+        function slideCard(btn, dir) {
+            const box = btn.closest('.product-img');
+            const imgs = JSON.parse(box.dataset.images || '[]');
+            if (imgs.length < 2) return;
+            let idx = (Number(box.dataset.idx || 0) + dir + imgs.length) % imgs.length;
+            box.dataset.idx = idx;
+            const imgEl = box.querySelector('img');
+            if (imgEl) imgEl.src = imgs[idx];
+            box.querySelectorAll('.slide-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+        }
+
+        function slideModal(dir) {
+            if (modalImages.length < 2) return;
+            modalSlideIdx = (modalSlideIdx + dir + modalImages.length) % modalImages.length;
+            const box = document.getElementById('modal-img');
+            const imgEl = box.querySelector('img');
+            if (imgEl) imgEl.src = modalImages[modalSlideIdx];
+            box.querySelectorAll('.slide-dot').forEach((d, i) => d.classList.toggle('active', i === modalSlideIdx));
+        }
+
         function openModal(product) {
             currentProduct = product;
             currentQty = 1;
@@ -1969,11 +2045,18 @@
             document.getElementById('modal-desc').style.whiteSpace = 'pre-line';
             document.getElementById('modal-desc').textContent = getProductDescription(product);
             document.getElementById('modal-qty').textContent = 1;
-            const productImage = getProductImage(product);
-            if (productImage) {
-                document.getElementById('modal-img').innerHTML = `<img src="${productImage}" alt="${product.name}">`;
+            modalImages = getProductImages(product);
+            modalSlideIdx = 0;
+            const modalImgBox = document.getElementById('modal-img');
+            if (modalImages.length > 1) {
+                modalImgBox.innerHTML = `<img src="${modalImages[0]}" alt="${product.name}">` +
+                    `<button type="button" class="slide-btn prev" onclick="slideModal(-1)">‹</button>` +
+                    `<button type="button" class="slide-btn next" onclick="slideModal(1)">›</button>` +
+                    `<div class="slide-dots">${modalImages.map((_, i) => `<span class="slide-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}</div>`;
+            } else if (modalImages.length === 1) {
+                modalImgBox.innerHTML = `<img src="${modalImages[0]}" alt="${product.name}">`;
             } else {
-                document.getElementById('modal-img').innerHTML = product.emoji || '🌸';
+                modalImgBox.innerHTML = product.emoji || '🌸';
             }
             document.getElementById('product-modal').classList.add('active');
             if (typeof trackSiteEvent === 'function') {
@@ -2004,16 +2087,21 @@
                 grid.innerHTML = '<p style="text-align:center;color:var(--brown-light);grid-column:1/-1;">Nenhum produto encontrado</p>';
                 return;
             }
-            grid.innerHTML = products.map(p => `
+            grid.innerHTML = products.map(p => {
+                const imgs = getProductImages(p);
+                const imgHtml = imgs.length > 1
+                    ? `<img src="${imgs[0]}" alt="${p.name}"><button type="button" class="slide-btn prev" onclick="event.stopPropagation();slideCard(this,-1)">‹</button><button type="button" class="slide-btn next" onclick="event.stopPropagation();slideCard(this,1)">›</button><div class="slide-dots">${imgs.map((_, i) => `<span class="slide-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}</div>`
+                    : (imgs.length === 1 ? `<img src="${imgs[0]}" alt="${p.name}">` : (p.emoji || '🌸'));
+                return `
                 <div class="product-card" onclick='openModal(${JSON.stringify(p).replace(/'/g, "&#39;")})'>
-                    <div class="product-img">${getProductImage(p) ? `<img src="${getProductImage(p)}" alt="${p.name}">` : (p.emoji || '🌸')}</div>
+                    <div class="product-img" data-images='${JSON.stringify(imgs).replace(/'/g, "&#39;")}' data-idx="0">${imgHtml}</div>
                     <div class="product-info">
                         <div class="product-name">${p.name}</div>
                         <div class="product-price">${formatPrice(p.price)}</div>
                         <button class="product-add" onclick="event.stopPropagation();addToCart(${JSON.stringify({id:p.id,name:p.name,price:p.price,emoji:p.emoji}).replace(/'/g, "&#39;")}, 1)">Adicionar</button>
                     </div>
                 </div>
-            `).join('');
+            `;}).join('');
         }
 
         function renderFilters(containerId) {
