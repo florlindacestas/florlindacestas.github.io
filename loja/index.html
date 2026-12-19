@@ -1295,6 +1295,81 @@
             justify-content: center;
             align-items: center;
         }
+        /* ANIMAÇÕES DO BANNER DE NATAL */
+        .natal-sparkle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 232, 163, 0.95), rgba(212, 175, 55, 0));
+            pointer-events: none;
+            z-index: 1;
+            animation: natalFloatSparkle 6s ease-in-out infinite;
+        }
+        .ns1 { width: 14px; height: 14px; top: 14%; left: 7%; animation-delay: 0s; }
+        .ns2 { width: 10px; height: 10px; top: 72%; left: 15%; animation-delay: 1.4s; }
+        .ns3 { width: 18px; height: 18px; top: 20%; left: 50%; animation-delay: 0.8s; }
+        .ns4 { width: 12px; height: 12px; top: 78%; left: 58%; animation-delay: 2.2s; }
+        .ns5 { width: 16px; height: 16px; top: 16%; right: 9%; animation-delay: 1.1s; }
+        .ns6 { width: 10px; height: 10px; bottom: 14%; right: 23%; animation-delay: 2.8s; }
+        @keyframes natalFloatSparkle {
+            0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.35; }
+            50% { transform: translateY(-14px) scale(1.25); opacity: 0.95; }
+        }
+        .natal-brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .natal-banner-logo {
+            height: 70px;
+            width: auto;
+            filter: drop-shadow(0 3px 10px rgba(0,0,0,0.28));
+            animation: natalGentlePop 0.8s ease-out both;
+        }
+        @keyframes natalGentlePop {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .natal-banner-pill {
+            animation: natalShimmerPill 3s ease-in-out infinite;
+        }
+        @keyframes natalShimmerPill {
+            0%, 100% { box-shadow: 0 0 0 rgba(212, 175, 55, 0); }
+            50% { box-shadow: 0 0 16px rgba(243, 213, 120, 0.48); }
+        }
+        .natal-btn-wa-pulse {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #25D366;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.98rem;
+            padding: 13px 24px;
+            border-radius: 999px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+            animation: natalWaPulse 2.4s infinite;
+            transition: transform 0.2s;
+        }
+        .natal-btn-wa-pulse:hover { transform: translateY(-2px); }
+        @keyframes natalWaPulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+            70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .natal-card-preview {
+            animation: natalFloatCard 5s ease-in-out infinite;
+        }
+        @keyframes natalFloatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+        @media (max-width: 768px) {
+            .natal-brand-row { justify-content: center; }
+            .natal-banner-logo { height: 58px; }
+        }
         .natal-card-preview {
             width: 390px;
             height: 390px;
@@ -1418,19 +1493,31 @@
     <div id="page-home">
         <!-- BANNER ESPECIAL DE NATAL -->
         <div class="natal-hero-banner" id="natal-banner">
+            <span class="natal-sparkle ns1"></span>
+            <span class="natal-sparkle ns2"></span>
+            <span class="natal-sparkle ns3"></span>
+            <span class="natal-sparkle ns4"></span>
+            <span class="natal-sparkle ns5"></span>
+            <span class="natal-sparkle ns6"></span>
             <div class="natal-banner-inner">
                 <div class="natal-banner-left">
-                    <span class="natal-banner-pill">🎄 Coleção Especial de Natal 2026</span>
-                    <h2 class="natal-banner-title">Presentes que tornam o Natal ainda mais especial!</h2>
-                    <p class="natal-banner-desc">Cestas natalinas, vinhos selecionados, panetones artesanais, chocolates belgas e arranjos exclusivos. Entregas em Florianópolis de <strong>05/12 a 31/12</strong>.</p>
+                    <div class="natal-brand-row">
+                        <img class="natal-banner-logo" src="../img/logo-white.png" alt="Flor Linda Arranjos e Cestas">
+                        <span class="natal-banner-pill">🎄 Especial de Natal 2026</span>
+                    </div>
+                    <h2 class="natal-banner-title">Ainda dá tempo de encomendar o seu presente de Natal!</h2>
+                    <p class="natal-banner-desc">Cestas, arranjos e presentes artesanais com entrega em Florianópolis e região até <strong>31/12</strong>. Garanta o seu antes que esgote!</p>
                     <div class="natal-banner-actions">
+                        <a class="natal-btn-wa-pulse" href="https://wa.me/5548996725990?text=Ol%C3%A1!%20Quero%20encomendar%20meu%20presente%20de%20Natal!" target="_blank">
+                            💬 Encomendar pelo WhatsApp
+                        </a>
                         <button class="natal-btn-cta" onclick="goToNatalProducts()">
                             Ver Produtos de Natal 🎁
                         </button>
                     </div>
                     <div class="natal-features">
                         <span>⭐ Unidades limitadas</span>
-                        <span>🗓️ Entregas de 05 a 31/12</span>
+                        <span>🗓️ Entregas até 31/12</span>
                         <span>💳 Pix e Cartão</span>
                         <span>🚚 Florianópolis e Região</span>
                     </div>
@@ -1438,7 +1525,7 @@
                 <div class="natal-banner-right">
                     <div class="natal-card-preview" onclick="goToNatalProducts()">
                         <img src="../img/produtos/natal-cesta-gratidao.jpg" alt="Cesta Natal da Gratidão">
-                        <div class="natal-preview-tag">✨ Destaque de Natal</div>
+                        <div class="natal-preview-tag">✨ Presentes a partir de R$ 95,00</div>
                     </div>
                 </div>
             </div>
