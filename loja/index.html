@@ -1362,6 +1362,39 @@
         .natal-card-preview {
             animation: natalFloatCard 5s ease-in-out infinite;
         }
+        .natal-card-preview img {
+            animation: natalProductZoom 4.8s ease-in-out infinite;
+        }
+        @keyframes natalProductZoom {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.11); }
+        }
+        .natal-xmas-corner {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.92;
+        }
+        .natal-xmas-tl { top: -4px; left: -4px; width: 120px; }
+        .natal-xmas-tr { top: -4px; right: -4px; width: 120px; transform: scaleX(-1); }
+        .natal-snow {
+            position: absolute;
+            color: rgba(255, 250, 240, 0.72);
+            pointer-events: none;
+            z-index: 1;
+            animation: natalFallSnow 6s linear infinite;
+        }
+        .nsn1 { left: 12%; animation-delay: 0s; font-size: 13px; }
+        .nsn2 { left: 32%; animation-delay: 1.8s; font-size: 16px; }
+        .nsn3 { left: 48%; animation-delay: 3.1s; font-size: 12px; }
+        .nsn4 { left: 72%; animation-delay: 0.9s; font-size: 15px; }
+        .nsn5 { left: 88%; animation-delay: 2.4s; font-size: 13px; }
+        @keyframes natalFallSnow {
+            0% { top: -18px; opacity: 0; transform: translateX(0) rotate(0deg); }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { top: 105%; opacity: 0; transform: translateX(14px) rotate(180deg); }
+        }
         @keyframes natalFloatCard {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-7px); }
@@ -1493,6 +1526,21 @@
     <div id="page-home">
         <!-- BANNER ESPECIAL DE NATAL -->
         <div class="natal-hero-banner" id="natal-banner">
+            <svg class="natal-xmas-corner natal-xmas-tl" viewBox="0 0 120 120" fill="none">
+                <path d="M0 0 L95 14 L55 32 L80 48 L35 55 L46 86 L0 95 Z" fill="#134427" opacity="0.9"/>
+                <path d="M0 0 L72 22 L40 42 L18 72 L0 65 Z" fill="#1F6F43"/>
+                <circle cx="28" cy="24" r="6" fill="#D92B3A"/><circle cx="38" cy="20" r="5" fill="#B81D2D"/><circle cx="34" cy="30" r="5" fill="#E63946"/>
+                <line x1="68" y1="12" x2="68" y2="34" stroke="#F3D578" stroke-width="1.5"/>
+                <circle cx="68" cy="40" r="8" fill="#D4AF37"/><circle cx="65" cy="37" r="2.2" fill="#FFF3C4"/>
+            </svg>
+            <svg class="natal-xmas-corner natal-xmas-tr" viewBox="0 0 120 120" fill="none">
+                <path d="M0 0 L95 14 L55 32 L80 48 L35 55 L46 86 L0 95 Z" fill="#134427" opacity="0.9"/>
+                <path d="M0 0 L72 22 L40 42 L18 72 L0 65 Z" fill="#1F6F43"/>
+                <circle cx="28" cy="24" r="6" fill="#D92B3A"/><circle cx="38" cy="20" r="5" fill="#B81D2D"/><circle cx="34" cy="30" r="5" fill="#E63946"/>
+                <line x1="68" y1="12" x2="68" y2="34" stroke="#F3D578" stroke-width="1.5"/>
+                <circle cx="68" cy="40" r="8" fill="#D4AF37"/><circle cx="65" cy="37" r="2.2" fill="#FFF3C4"/>
+            </svg>
+            <span class="natal-snow nsn1">❄</span><span class="natal-snow nsn2">✦</span><span class="natal-snow nsn3">❄</span><span class="natal-snow nsn4">✦</span><span class="natal-snow nsn5">❄</span>
             <span class="natal-sparkle ns1"></span>
             <span class="natal-sparkle ns2"></span>
             <span class="natal-sparkle ns3"></span>
@@ -1525,7 +1573,7 @@
                 <div class="natal-banner-right">
                     <div class="natal-card-preview" onclick="goToNatalProducts()">
                         <img src="../img/produtos/natal-cesta-gratidao.jpg" alt="Cesta Natal da Gratidão">
-                        <div class="natal-preview-tag">✨ Presentes a partir de R$ 95,00</div>
+                        <div class="natal-preview-tag">🎁 Cesta Natal da Gratidão • A partir de R$ 95</div>
                     </div>
                 </div>
             </div>
