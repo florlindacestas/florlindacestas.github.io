@@ -1430,6 +1430,9 @@
             font-size: 0.85rem;
             font-weight: 700;
             white-space: nowrap;
+            max-width: calc(100% - 20px);
+            box-sizing: border-box;
+            text-align: center;
             letter-spacing: 0.5px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.4);
             backdrop-filter: blur(4px);
@@ -1465,9 +1468,23 @@
             .natal-banner-actions { justify-content: center; }
             .natal-features { justify-content: center; }
             .natal-card-preview { width: 320px; height: 320px; }
+            .natal-preview-tag {
+                bottom: 12px;
+                padding: 6px 14px;
+                font-size: 0.72rem;
+                letter-spacing: 0.2px;
+                white-space: normal;
+                line-height: 1.25;
+                width: max-content;
+                max-width: calc(100% - 20px);
+            }
         }
         @media (max-width: 400px) {
             .natal-card-preview { width: 280px; height: 280px; }
+            .natal-preview-tag {
+                padding: 6px 12px;
+                font-size: 0.68rem;
+            }
         }
     </style>
 </head>
