@@ -1348,13 +1348,28 @@
         }
         .natal-btn-wa-pulse:hover { transform: translateY(-2px); }
         .natal-card-preview img {
-            will-change: transform;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            display: block;
+            will-change: transform, opacity;
             backface-visibility: hidden;
-            animation: natalProductZoom 5.5s ease-in-out infinite;
+            animation: natalProductZoom 6s ease-in-out infinite;
+        }
+        .natal-card-preview img.natal-slide-2 {
+            animation: natalProductZoom 6s ease-in-out infinite, natalBannerCrossfade 7s ease-in-out infinite;
         }
         @keyframes natalProductZoom {
             0%, 100% { transform: scale3d(1, 1, 1); }
-            50% { transform: scale3d(1.09, 1.09, 1); }
+            50% { transform: scale3d(1.07, 1.07, 1); }
+        }
+        @keyframes natalBannerCrossfade {
+            0%, 42% { opacity: 0; }
+            50%, 92% { opacity: 1; }
+            100% { opacity: 0; }
         }
         .natal-xmas-corner {
             position: absolute;
@@ -1405,19 +1420,11 @@
             transform: translateY(-4px) scale(1.02);
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 45px rgba(230, 194, 82, 0.5);
         }
-        .natal-card-preview img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 62%;
-            transform: scale(1.42);
-            display: block;
-            transition: transform 0.4s ease;
-        }
         .natal-card-preview:hover img {
-            transform: scale(1.48);
+            animation-play-state: paused;
         }
         .natal-preview-tag {
+            z-index: 2;
             position: absolute;
             bottom: 16px;
             left: 50%;
@@ -1574,7 +1581,8 @@
                 </div>
                 <div class="natal-banner-right">
                     <div class="natal-card-preview" onclick="goToNatalProducts()">
-                        <img src="../img/produtos/natal-cesta-gratidao.jpg" alt="Cesta Natal da Gratidão">
+                        <img src="../img/produtos/natal-cesta-gratidao.jpg?v=limpa22" alt="Cesta Natal da Gratidão com Pinheiro" class="natal-slide-1">
+                        <img src="../img/produtos/natal-cesta-gratidao-2.jpg?v=limpa22" alt="Cesta Natal da Gratidão com Orquídea" class="natal-slide-2">
                         <div class="natal-preview-tag">🎁 Presentes de Natal a partir de R$ 95</div>
                     </div>
                 </div>
@@ -1960,7 +1968,7 @@
             price: p[1],
             category: p[2],
             emoji: p[3],
-            image: `../img/produtos/${p[4]}?v=limpa21`,
+            image: `../img/produtos/${p[4]}?v=limpa22`,
             description: LOCAL_DETAILS[p[2]],
             order: index + 1
         }));
@@ -2143,20 +2151,26 @@
         function getProductImages(product) {
             if (product.name === 'Cesta Kids') {
                 return [
-                    '../img/produtos/cesta-kids.png?v=limpa21',
-                    '../img/produtos/cesta-kids-2.png?v=limpa21'
+                    '../img/produtos/cesta-kids.png?v=limpa22',
+                    '../img/produtos/cesta-kids-2.png?v=limpa22'
                 ];
             }
             if (product.name === 'Cesta Box G') {
                 return [
-                    '../img/produtos/cesta-box-g.png?v=limpa21',
-                    '../img/produtos/cesta-box-g-2.png?v=limpa21'
+                    '../img/produtos/cesta-box-g.png?v=limpa22',
+                    '../img/produtos/cesta-box-g-2.png?v=limpa22'
                 ];
             }
             if (product.name === 'Cesta Box P') {
                 return [
-                    '../img/produtos/cesta-box-p.png?v=limpa21',
-                    '../img/produtos/cesta-box-p-2.png?v=limpa21'
+                    '../img/produtos/cesta-box-p.png?v=limpa22',
+                    '../img/produtos/cesta-box-p-2.png?v=limpa22'
+                ];
+            }
+            if (product.name === 'Cesta Natal da Gratidão') {
+                return [
+                    '../img/produtos/natal-cesta-gratidao.jpg?v=limpa22',
+                    '../img/produtos/natal-cesta-gratidao-2.jpg?v=limpa22'
                 ];
             }
             const single = getProductImage(product);
