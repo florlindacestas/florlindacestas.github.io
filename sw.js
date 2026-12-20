@@ -1,4 +1,4 @@
-const CACHE_NAME = 'florlinda-v62';
+const CACHE_NAME = 'florlinda-v63';
 const urlsToCache = ['app-pedidos.html', 'manifest.json', 'img/logo-white.png', 'img/icon-192.png', 'img/icon-512.png'];
 
 self.addEventListener('install', event => {
