@@ -117,7 +117,9 @@
             top: 0;
             z-index: 100;
             box-shadow: 0 4px 20px rgba(0,0,0,0.16);
-            transition: all 0.3s ease;
+            transform: translateZ(0);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
         }
         header.scrolled .logo { display: none; }
         header.scrolled .header-inner { padding: 6px 20px; }
@@ -1299,9 +1301,10 @@
         .natal-sparkle {
             position: absolute;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 232, 163, 0.95), rgba(212, 175, 55, 0));
+            background: radial-gradient(circle, rgba(255, 232, 163, 0.85), rgba(212, 175, 55, 0));
             pointer-events: none;
             z-index: 1;
+            will-change: transform, opacity;
             animation: natalFloatSparkle 6s ease-in-out infinite;
         }
         .ns1 { width: 14px; height: 14px; top: 14%; left: 7%; animation-delay: 0s; }
@@ -1311,8 +1314,8 @@
         .ns5 { width: 16px; height: 16px; top: 16%; right: 9%; animation-delay: 1.1s; }
         .ns6 { width: 10px; height: 10px; bottom: 14%; right: 23%; animation-delay: 2.8s; }
         @keyframes natalFloatSparkle {
-            0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.35; }
-            50% { transform: translateY(-14px) scale(1.25); opacity: 0.95; }
+            0%, 100% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.35; }
+            50% { transform: translate3d(0, -10px, 0) scale(1.15); opacity: 0.85; }
         }
         .natal-brand-row {
             display: flex;
@@ -1325,18 +1328,9 @@
             height: 70px;
             width: auto;
             filter: drop-shadow(0 3px 10px rgba(0,0,0,0.28));
-            animation: natalGentlePop 0.8s ease-out both;
-        }
-        @keyframes natalGentlePop {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
         }
         .natal-banner-pill {
-            animation: natalShimmerPill 3s ease-in-out infinite;
-        }
-        @keyframes natalShimmerPill {
-            0%, 100% { box-shadow: 0 0 0 rgba(212, 175, 55, 0); }
-            50% { box-shadow: 0 0 16px rgba(243, 213, 120, 0.48); }
+            box-shadow: 0 0 12px rgba(243, 213, 120, 0.25);
         }
         .natal-btn-wa-pulse {
             display: inline-flex;
@@ -1350,24 +1344,17 @@
             padding: 13px 24px;
             border-radius: 999px;
             box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
-            animation: natalWaPulse 2.4s infinite;
             transition: transform 0.2s;
         }
         .natal-btn-wa-pulse:hover { transform: translateY(-2px); }
-        @keyframes natalWaPulse {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
-            70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-        .natal-card-preview {
-            animation: natalFloatCard 5s ease-in-out infinite;
-        }
         .natal-card-preview img {
-            animation: natalProductZoom 4.8s ease-in-out infinite;
+            will-change: transform;
+            backface-visibility: hidden;
+            animation: natalProductZoom 5.5s ease-in-out infinite;
         }
         @keyframes natalProductZoom {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.11); }
+            0%, 100% { transform: scale3d(1, 1, 1); }
+            50% { transform: scale3d(1.09, 1.09, 1); }
         }
         .natal-xmas-corner {
             position: absolute;
@@ -1379,10 +1366,12 @@
         .natal-xmas-tr { top: -4px; right: -4px; width: 120px; transform: scaleX(-1); }
         .natal-snow {
             position: absolute;
-            color: rgba(255, 250, 240, 0.72);
+            top: 0;
+            color: rgba(255, 250, 240, 0.65);
             pointer-events: none;
             z-index: 1;
-            animation: natalFallSnow 6s linear infinite;
+            will-change: transform, opacity;
+            animation: natalFallSnow 7s linear infinite;
         }
         .nsn1 { left: 12%; animation-delay: 0s; font-size: 13px; }
         .nsn2 { left: 32%; animation-delay: 1.8s; font-size: 16px; }
@@ -1390,14 +1379,10 @@
         .nsn4 { left: 72%; animation-delay: 0.9s; font-size: 15px; }
         .nsn5 { left: 88%; animation-delay: 2.4s; font-size: 13px; }
         @keyframes natalFallSnow {
-            0% { top: -18px; opacity: 0; transform: translateX(0) rotate(0deg); }
-            15% { opacity: 0.85; }
-            85% { opacity: 0.85; }
-            100% { top: 105%; opacity: 0; transform: translateX(14px) rotate(180deg); }
-        }
-        @keyframes natalFloatCard {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-7px); }
+            0% { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.8; }
+            85% { opacity: 0.8; }
+            100% { transform: translate3d(12px, 340px, 0) rotate(180deg); opacity: 0; }
         }
         @media (max-width: 768px) {
             .natal-brand-row { justify-content: center; }
