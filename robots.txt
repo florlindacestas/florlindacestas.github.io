@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /painel/
+Disallow: /analytics.html
+Disallow: /app-pedidos.html
+Disallow: /pedidos.html
+Disallow: /vistoria.html
+
+Sitemap: https://florlindacestas.com/sitemap.xml
