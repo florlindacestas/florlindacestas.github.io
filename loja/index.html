@@ -1870,6 +1870,21 @@
         </a>
     </div>
 
+    <footer style="background:#3A2328;color:#F8EFE6;text-align:center;padding:24px 16px;font-size:0.86rem;">
+        <p style="margin-bottom:8px;"><strong>Flor Linda Arranjos e Cestas</strong> • Florianópolis e Região - SC</p>
+        <p style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+            <a href="../privacidade.html" style="color:#FFE6A7;text-decoration:underline;">Política de Privacidade (LGPD)</a>
+            <a href="https://wa.me/5548996725990" target="_blank" rel="noopener noreferrer" style="color:#FFE6A7;text-decoration:none;">WhatsApp (48) 99672-5990</a>
+            <a href="https://www.instagram.com/florlindaarranjosecestas" target="_blank" rel="noopener noreferrer" style="color:#FFE6A7;text-decoration:none;">Instagram</a>
+        </p>
+    </footer>
+
+    <!-- AVISO LGPD -->
+    <div id="lgpd-banner" style="display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:720px;background:#3A2328;color:#FFFDF9;padding:14px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.28);z-index:9999;border:1px solid rgba(230,194,82,0.5);align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:0.84rem;">
+        <span style="flex:1;min-width:220px;">Usamos cookies e armazenamento local para salvar seu carrinho e melhorar sua experiência, conforme nossa <a href="../privacidade.html" style="color:#FFE6A7;text-decoration:underline;">Política de Privacidade (LGPD)</a>.</span>
+        <button type="button" onclick="acceptLgpdBanner()" style="background:#1F6F43;color:#fff;border:none;padding:9px 18px;border-radius:999px;font-weight:600;cursor:pointer;font-size:0.84rem;">Entendi</button>
+    </div>
+
     <script>
         let allProducts = [];
         let cart = JSON.parse(localStorage.getItem('florlinda-cart') || '[]');
@@ -2610,6 +2625,20 @@
                 console.log(' conversão de pedido rastreada: R$' + value);
             }
         }
+
+        function acceptLgpdBanner() {
+            try { localStorage.setItem('florlinda-lgpd-ok', '1'); } catch (e) {}
+            const b = document.getElementById('lgpd-banner');
+            if (b) b.style.display = 'none';
+        }
+        (function initLgpdBanner() {
+            try {
+                if (!localStorage.getItem('florlinda-lgpd-ok')) {
+                    const b = document.getElementById('lgpd-banner');
+                    if (b) b.style.display = 'flex';
+                }
+            } catch (e) {}
+        })();
     </script>
 </body>
 </html>
