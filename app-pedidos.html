@@ -1735,56 +1735,128 @@
         }
 
         function seedProducts() {
-            const catalog = [
-                { name: "Box de Flores G", price: 390, category: "box_flores", emoji: "💐", stock: 0, description: "Adicional de nome na caixa R$10,00. Balão incluso." },
-                { name: "Box de Flores M", price: 330, category: "box_flores", emoji: "💐", stock: 0, description: "Adicional de nome na caixa R$15,00. Balão incluso." },
-                { name: "Box de Flores P", price: 210, category: "box_flores", emoji: "💐", stock: 0, description: "Adicional de nome na caixa R$10,00. Balão incluso." },
-                { name: "Cesta Kids", price: 250, category: "cesta", emoji: "🧸", stock: 0, description: "Importante: O balão corre risco de estourar." },
-                { name: "Cesta Kids Mini", price: 190, category: "cesta", emoji: "🧸", stock: 0, description: "Importante: O balão corre risco de estourar." },
-                { name: "Balão a Gás", price: 45, category: "acessorio", emoji: "🎈", stock: 0, description: "Importante: Balão pode estourar ou desinflar." },
-                { name: "Balão Mini Bubllo", price: 35, category: "acessorio", emoji: "🎈", stock: 0, description: "Preço só do Balão, que pode ser incluso na caixa." },
-                { name: "Balão Pequeno Palito", price: 25, category: "acessorio", emoji: "🎈", stock: 0, description: "Não damos garantia nos balões." },
-                { name: "Caixa Envelope", price: 95, category: "box", emoji: "📦", stock: 0, description: "Caixa acompanha inicial do nome." },
-                { name: "Caixa Afeto", price: 120, category: "box", emoji: "📦", stock: 0, description: "Acompanha caneca da loja, para canecas personalizadas." },
-                { name: "Cake Box", price: 375, category: "combo", emoji: "🎂", stock: 0, description: "Acompanha um mini bolo." },
-                { name: "Box Primavera", price: 270, category: "box", emoji: "🌸", stock: 0, description: "" },
-                { name: "Box Luxo", price: 280, category: "box", emoji: "✨", stock: 0, description: "Caixa acompanha uma letra, para nomear." },
-                { name: "Box Bebida", price: 270, category: "box", emoji: "🍷", stock: 0, description: "Caixa acompanha inicial, para nomear." },
-                { name: "Box Mimo", price: 200, category: "box", emoji: "🎁", stock: 0, description: "Caixa acompanha a inicial, para o nome." },
-                { name: "Box de Flores e Doces G", price: 280, category: "combo", emoji: "🌸🍫", stock: 0, description: "Caixa acompanha inicial, para nome." },
-                { name: "Box de Flores e Doces M", price: 185, category: "combo", emoji: "🌸🍫", stock: 0, description: "1 arranjo de flores; 2 alfajores; 2 pães de mel; 4 brigadeiros gourmet; 2 macarons. Caixa acompanha a inicial. Nome personalizado: acréscimo de R$ 10,00." },
-                { name: "Box de Flores e Doces P", price: 140, category: "combo", emoji: "🌸🍫", stock: 0, description: "1 arranjo de flores; 1 alfajor; 1 pão de mel; 1 caixa com 2 brigadeiros gourmet. Caixa acompanha a inicial. Nome personalizado: acréscimo de R$ 10,00." },
-                { name: "Box de Flores e Doces PP", price: 100, category: "combo", emoji: "🌸🍫", stock: 0, description: "1 arranjo de flores; 1 alfajor; 1 pão de mel. Caixa acompanha a inicial. Nome personalizado: acréscimo de R$ 10,00." },
-                { name: "Box Nascimento 1", price: 240, category: "box", emoji: "👶", stock: 0, description: "1 arranjo de flores; 1 naninha; 1 balão mini bubble; 1 caixa com nome do bebê. Nome personalizado incluso." },
-                { name: "Box Nascimento 2", price: 240, category: "box", emoji: "👶", stock: 0, description: "1 arranjo de flores; 1 naninha; 2 sachês de chá da mamãe; 3 macarons; 1 caixa com nome do bebê. Nome personalizado incluso." },
-                { name: "Cesta Café Nascimento", price: 295, category: "cesta", emoji: "☕", stock: 0, description: "" },
-                { name: "Cesta Happy Hour", price: 370, category: "cesta", emoji: "🥂", stock: 0, description: "" },
-                { name: "Frios P", price: 270, category: "cesta", emoji: "🧀", stock: 0, description: "" },
-                { name: "Cesta Sem Lactose", price: 270, category: "cesta", emoji: "🌿", stock: 0, description: "" },
-                { name: "Cesto G", price: 270, category: "cesta", emoji: "🧺", stock: 0, description: "" },
-                { name: "Cesto M", price: 200, category: "cesta", emoji: "🧺", stock: 0, description: "" },
-                { name: "Cesto P", price: 150, category: "cesta", emoji: "🧺", stock: 0, description: "" },
-                { name: "Cesta Box G", price: 365, category: "box", emoji: "📦", stock: 0, description: "" },
-                { name: "Cesta Box M", price: 280, category: "box", emoji: "📦", stock: 0, description: "" },
-                { name: "Cesta Box P", price: 210, category: "box", emoji: "📦", stock: 0, description: "" },
-                { name: "Cesta Super Premium c/ Mini Bolo", price: 480, category: "cesta", emoji: "👑", stock: 0, description: "" },
-                { name: "Cesta Super Premium c/ Bolo Bento", price: 450, category: "cesta", emoji: "👑", stock: 0, description: "" },
-                { name: "Cesta Premium", price: 335, category: "cesta", emoji: "🌟", stock: 0, description: "" },
-                { name: "Cesta Orquídea", price: 260, category: "cesta", emoji: "🌷", stock: 0, description: "" },
-                { name: "Cesta Violeta", price: 190, category: "cesta", emoji: "💜", stock: 0, description: "" },
-                { name: "Mini Bolo", price: 130, category: "acessorio", emoji: "🍰", stock: 0, description: "Somente vendido como adicional das cestas." },
-                { name: "Bolo Bento", price: 75, category: "acessorio", emoji: "🎂", stock: 0, description: "Vendido somente como adicional das cestas." },
+            const detailsByCategory = {
+                natal: 'Presente especial da Coleção de Natal 2026. Entregas de 05/12 a 31/12 em Florianópolis e região.',
+                box: 'Box preparado com cuidado e acabamento especial. Itens: flores, embalagem decorada e os complementos indicados no nome do produto.',
+                cesta: 'Cesta montada para presentear em momentos especiais. Itens e sabores variam conforme a opção escolhida e são confirmados no atendimento.',
+                caixa: 'Caixa presenteável com composição delicada. Itens: embalagem personalizada e os complementos indicados no nome do produto.',
+                bolo: 'Bolo preparado sob encomenda para acompanhar seu presente. Itens e sabores podem ser confirmados pelo WhatsApp.'
+            };
+            const detailsByName = {
+                'Caixa box Natal da Prosperidade': '• 1 orquídea\n• 1 espumante nacional ou vinho\n• 2 trufas recheadas\n• 1 biscoito decorado\n• 1 barra de chocolate belga 50g\n\nOpção: Com espumante importado por R$ 330,00.',
+                'Sacola Natal da Bondade': '• 1 mini espumante\n• 1 mini chocotone\n• 2 brigadeiros gourmet\n\n(Opção disponível para pedidos acima de 4 unidades).',
+                'Caixa Natal da emoção': '• 1 copo térmico\n• 1 mini chocotone\n• 2 brigadeiros',
+                'Cesto Natal da esperança': '• 1 mini chocotone com cobertura\n• 1 mini espumante Freixenet\n• 1 bolacha decorada\n• 1 trufa\n• 1 barra chocolate belga 100 gramas',
+                'Box doce Natal 1': '• 1 mini espumante\n• 1 mini chocotone\n• 1 trufa recheada com brigadeiro branco e geleia de framboesa\n• 2 brigadeiros gourmet\n• 1 trufa caramelo\n• 1 bolacha decorada',
+                'Box doce Natal 2': '• 1 espumante nacional ou vinho\n• 1 chocotone 250 gramas\n• 1 pão de mel\n• 1 alfajor\n• 2 trufas recheadas com brigadeiro branco e geleia de framboesa\n• 2 trufas de caramelo\n• 1 barra de chocolate Belga 50 gramas\n• 1 bolacha decorada\n• 2 brigadeiros gourmet\n• 2 macarons',
+                'Caixa Natal da União P': '• 1 mini espumante nacional\n• 4 Ferrero Rocher\n• 1 bolacha decorada\n• 2 trufas recheadas\n• (Caixa acompanha tampa transparente)\n\nOpção: Com espumante Freixenet por R$ 145,00.',
+                'Caixa Natal da União G': '• 1 espumante nacional ou vinho\n• 1 chocotone trufado\n• 4 Ferrero Rocher\n• 1 bolacha decorada\n• 2 trufas\n• 1 barra chocolate belga 100 gramas\n• 2 brigadeiros gourmet\n• (Caixa acompanha tampa transparente)\n\nOpção: Com espumante importado por R$ 230,00.',
+                'Cesta Natal da Gratidão': '• 1 vinho DV Catena ou espumante Freixenet\n• 1 chocolate trufado\n• 1 vidro de antepasto 180 gramas\n• 1 caixa grissinis\n• 1 caixa mini torradinhas\n• 1 caixa com bolachinhas\n• 1 barra de chocolate belga 100 gramas\n• 2 trufas de brigadeiro branco e frutas vermelhas\n• 2 trufas de caramelo\n• 1 brownie de nozes\n• 1 vaso de orquídea ou vaso de pinheiro',
+                'Cesto natal da Fé': '• 1 Freixenet ou vinho DV Catena\n• 1 barra chocolate belga 100 gramas\n• 1 vidro de Geleia 250 gramas\n• 1 caixa com bolachinhas\n• 4 brigadeiros gourmet\n• 1 brownie de nozes\n• 1 trufa',
+                'Box Natal da Amizade': '• 1 mini espumante nacional\n• 1 mini chocotone\n• 1 caixa de torradinhas ou caixa mini grissinis\n• 2 trufas recheadas\n\nOpções: Com suco de uva por R$ 165,00 | Com espumante mini Freixenet por R$ 200,00.',
+                'Caixa Natal do Amor': '• 1 caixa de grissinis\n• 1 vidro de Antepastos 150 gramas\n• 1 vinho ou espumante\n• 2 trufas recheadas brigadeiro branco e frutas vermelhas\n• 2 trufas recheadas caramelo\n• 1 brownie de nozes\n• 1 mini chocotone\n• 1 vaso de pinheiro verde\n\nOpção: Com espumante Freixenet por R$ 310,00.',
+                'Caixa Natal da Felicidade': '• 1 vinho ou espumante nacional\n• 1 caixa Grissini\n• 1 caixa mini torradas\n• 1 Chocotone 250 gramas\n• 1 caixa com bolachinhas\n• 1 brownie de nozes\n• 2 trufas de brigadeiro branco e frutas vermelhas\n• 2 trufas caramelo\n• 1 geleia de Framboesa 50 gramas\n• 1 Antepasto 150 gramas',
+                'Envelope Natal da Esperança': '• 1 mini espumante nacional\n• 4 Ferrero Rocher\n• 1 caixa torradas ou grissinis\n• 1 brownie de nozes\n\nOpções: Com espumante importado por R$ 150,00 | Com suco de uva por R$ 115,00.',
+                'Box Luxo': '1 Orquídea.\n1 barra de chocolate feita com chocolate belga Callebaut (consulte os sabores).\n1 caixa com 4 brigadeiros.\n2 macarons.\n1 mini espumante ou vinho grande.',
+                'Box de Flores e Doces G': '1 arranjo de flores.\n2 alfajores.\n2 pães de mel.\n4 brigadeiros gourmet.\n3 macarons.\n1 barra de chocolate Callebaut artesanal.\n1 vinho grande ou mini espumante.\n\nA caixa acompanha a inicial. Nome personalizado: acréscimo de R$ 10,00.',
+                'Box de Flores e Doces M': '1 arranjo de flores.\n2 alfajores.\n2 pães de mel.\n4 brigadeiros gourmet.\n2 macarons.\n\nA caixa acompanha a inicial. Nome personalizado: acréscimo de R$ 10,00.',
+                'Box de Flores e Doces P': '1 arranjo de flores.\n1 alfajor.\n1 pão de mel.\n1 caixa com 2 brigadeiros gourmet.\n\nA caixa acompanha a inicial. Nome personalizado: acréscimo de R$ 10,00.',
+                'Box de Flores e Doces PP': '1 arranjo de flores.\n1 alfajor.\n1 pão de mel.\n\nA caixa acompanha a inicial. Nome personalizado: acréscimo de R$ 10,00.',
+                'Box Nascimento 1': '1 arranjo de flores.\n1 naninha.\n1 balão mini bubble.\n1 caixa com nome do bebê.\n\nNome personalizado incluso.',
+                'Box Nascimento 2': '1 arranjo de flores.\n1 naninha.\n2 sachês de chá da mamãe.\n3 macarons.\n1 caixa com nome do bebê.\n\nNome personalizado incluso.'
+            };
+            const siteCatalog = [
+                ['Caixa box Natal da Prosperidade', 290, 'natal', '🎄', 'natal-box-prosperidade.jpg'],
+                ['Box doce Natal 2', 280, 'natal', '🎁', 'natal-box-doce-2.jpg'],
+                ['Caixa Natal do Amor', 260, 'natal', '❤️', 'natal-caixa-amor.jpg'],
+                ['Cesta Natal da Gratidão', 475, 'natal', '✨', 'natal-cesta-gratidao.jpg'],
+                ['Cesto natal da Fé', 295, 'natal', '⭐', 'natal-cesto-fe.jpg'],
+                ['Caixa Natal da Felicidade', 290, 'natal', '🎀', 'natal-caixa-felicidade.jpg'],
+                ['Cesto Natal da esperança', 225, 'natal', '🕊️', 'natal-cesto-esperanca.jpg'],
+                ['Caixa Natal da União G', 195, 'natal', '🌟', 'natal-caixa-uniao-g.jpg'],
+                ['Box Natal da Amizade', 180, 'natal', '🥂', 'natal-box-amizade.jpg'],
+                ['Box doce Natal 1', 170, 'natal', '🍫', 'natal-box-doce-1.jpg'],
+                ['Caixa Natal da emoção', 150, 'natal', '☕', 'natal-caixa-emocao.jpg'],
+                ['Envelope Natal da Esperança', 125, 'natal', '💌', 'natal-envelope-esperanca.jpg'],
+                ['Caixa Natal da União P', 115, 'natal', '🌟', 'natal-caixa-uniao-p.jpg'],
+                ['Sacola Natal da Bondade', 95, 'natal', '🛍️', 'natal-sacola-bondade.jpg'],
+                ['Box de Flores G', 390, 'box', '💐', 'box-flores-g.jpg'],
+                ['Box de Flores M', 330, 'box', '💐', 'box-flores-m.png'],
+                ['Box de Flores P', 210, 'box', '💐', 'box-flores-p.jpg'],
+                ['Cesta Kids', 250, 'cesta', '🧸', 'cesta-kids.png'],
+                ['Cesta Kids Mini', 190, 'cesta', '🧸', 'cesta-kids-mini.png'],
+                ['Caixa Envelope', 95, 'caixa', '📦', 'caixa-envelope.png'],
+                ['Caixa Afeto', 120, 'caixa', '📦', 'caixa-afeto.png'],
+                ['Cake Box', 375, 'box', '🎂', 'cake-box.jpg'],
+                ['Box Primavera', 270, 'box', '🌸', 'box-primavera.jpg'],
+                ['Box Luxo', 280, 'box', '✨', 'box-luxo.jpg'],
+                ['Box Bebida', 270, 'box', '🍷', 'box-bebida.jpg'],
+                ['Box Mimo', 200, 'box', '🎁', 'box-mimo.jpg'],
+                ['Box de Flores e Doces G', 280, 'box', '🌸', 'box-flores-doces-g.jpg'],
+                ['Box de Flores e Doces M', 185, 'box', '🌸', 'box-flores-doces-m.jpg'],
+                ['Box de Flores e Doces P', 140, 'box', '🌸', 'box-flores-doces-p.jpg'],
+                ['Box de Flores e Doces PP', 100, 'box', '🌸', 'box-flores-doces-pp.jpg'],
+                ['Box Nascimento 1', 240, 'box', '👶', 'box-nascimento-1.jpg'],
+                ['Box Nascimento 2', 240, 'box', '👶', 'box-nascimento-2.jpg'],
+                ['Cesta Café Nascimento', 295, 'cesta', '☕', 'cesta-cafe-nascimento.png'],
+                ['Cesta Happy Hour', 370, 'cesta', '🥂', 'cesta-happy-hour.png'],
+                ['Frios P', 270, 'cesta', '🧀', 'frios-p.png'],
+                ['Cesta Sem Lactose', 270, 'cesta', '🌿', 'cesta-sem-lactose.png'],
+                ['Cesto G', 270, 'cesta', '🧺', 'cesto-g.png'],
+                ['Cesto M', 200, 'cesta', '🧺', 'cesto-m.png'],
+                ['Cesto P', 150, 'cesta', '🧺', 'cesto-p.png'],
+                ['Cesta Box G', 365, 'cesta', '📦', 'cesta-box-g.png'],
+                ['Cesta Box M', 280, 'cesta', '📦', 'cesta-box-m.png'],
+                ['Cesta Box P', 210, 'cesta', '📦', 'cesta-box-p.png'],
+                ['Cesta Super Premium c/ Mini Bolo', 480, 'cesta', '👑', 'cesta-super-premium-bolo.png'],
+                ['Cesta Super Premium c/ Bolo Bento', 450, 'cesta', '👑', 'cesta-super-premium-bento.png'],
+                ['Cesta Premium', 335, 'cesta', '🌟', 'cesta-premium.png'],
+                ['Cesta Orquídea', 260, 'cesta', '🌷', 'cesta-orquidea.png'],
+                ['Cesta Violeta', 190, 'cesta', '💜', 'cesta-violeta.png'],
+                ['Mini Bolo', 130, 'bolo', '🍰', 'mini-bolo.png'],
+                ['Bolo Bento', 75, 'bolo', '🎂', 'bolo-bento.png']
             ];
-            const existingNames = data.products.map(p => p.name);
             let nextId = data.products.length > 0 ? Math.max(...data.products.map(p => parseInt(p.id) || 0)) + 1 : 1;
-            catalog.forEach(p => {
-                if (!existingNames.includes(p.name)) {
-                    if (!p.id) p.id = nextId++;
-                    data.products.push(p);
+            let changed = false;
+            siteCatalog.forEach(item => {
+                const [name, price, category, emoji, imgFile] = item;
+                const image = `img/produtos/${imgFile}`;
+                const description = detailsByName[name] || detailsByCategory[category] || '';
+                const existing = data.products.find(p => (p.name || '').trim().toLowerCase() === name.toLowerCase());
+                if (existing) {
+                    if (
+                        Number(existing.price) !== price ||
+                        existing.category !== category ||
+                        existing.emoji !== emoji ||
+                        existing.image !== image ||
+                        existing.description !== description
+                    ) {
+                        existing.name = name;
+                        existing.price = price;
+                        existing.category = category;
+                        existing.emoji = emoji;
+                        existing.image = image;
+                        existing.description = description;
+                        changed = true;
+                    }
+                } else {
+                    data.products.push({
+                        id: nextId++,
+                        name,
+                        price,
+                        category,
+                        emoji,
+                        stock: 0,
+                        image,
+                        description
+                    });
+                    changed = true;
                 }
             });
-            save();
-            refreshAll();
+            if (changed) {
+                save();
+                refreshAll();
+            }
         }
 
         // NAVEGAÇÃO
