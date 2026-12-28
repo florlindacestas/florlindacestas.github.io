@@ -817,7 +817,7 @@
 
         <div class="tabs">
             <button class="tab active" onclick="filterProductCategory('all', this)">Todos</button>
-            <button class="tab" onclick="filterProductCategory('natal', this)">Natal</button>
+            <button class="tab" onclick="filterProductCategory('reveillon', this)">Réveillon</button>
             <button class="tab" onclick="filterProductCategory('cesta', this)">Cestas</button>
             <button class="tab" onclick="filterProductCategory('box', this)">Box</button>
             <button class="tab" onclick="filterProductCategory('caixa', this)">Caixas</button>
@@ -1149,6 +1149,7 @@
                 <div class="form-group">
                     <label>Categoria</label>
                     <select id="product-category" required>
+                        <option value="reveillon">Réveillon</option>
                         <option value="cesta">Cesta</option>
                         <option value="box_flores">Box de Flores</option>
                         <option value="box">Caixa Box</option>
@@ -1736,27 +1737,15 @@
 
         function seedProducts() {
             const detailsByCategory = {
-                natal: 'Presente especial da Coleção de Natal 2026. Entregas de 05/12 a 31/12 em Florianópolis e região.',
+                reveillon: 'Destaque especial de Réveillon. Entregas até 31/12 em Florianópolis e região.',
                 box: 'Box preparado com cuidado e acabamento especial. Itens: flores, embalagem decorada e os complementos indicados no nome do produto.',
                 cesta: 'Cesta montada para presentear em momentos especiais. Itens e sabores variam conforme a opção escolhida e são confirmados no atendimento.',
                 caixa: 'Caixa presenteável com composição delicada. Itens: embalagem personalizada e os complementos indicados no nome do produto.',
                 bolo: 'Bolo preparado sob encomenda para acompanhar seu presente. Itens e sabores podem ser confirmados pelo WhatsApp.'
             };
             const detailsByName = {
-                'Caixa box Natal da Prosperidade': '• 1 orquídea\n• 1 espumante nacional ou vinho\n• 2 trufas recheadas\n• 1 biscoito decorado\n• 1 barra de chocolate belga 50g\n\nOpção: Com espumante importado por R$ 330,00.',
-                'Sacola Natal da Bondade': '• 1 mini espumante\n• 1 mini chocotone\n• 2 brigadeiros gourmet\n\n(Opção disponível para pedidos acima de 4 unidades).',
-                'Caixa Natal da emoção': '• 1 copo térmico\n• 1 mini chocotone\n• 2 brigadeiros',
-                'Cesto Natal da esperança': '• 1 mini chocotone com cobertura\n• 1 mini espumante Freixenet\n• 1 bolacha decorada\n• 1 trufa\n• 1 barra chocolate belga 100 gramas',
-                'Box doce Natal 1': '• 1 mini espumante\n• 1 mini chocotone\n• 1 trufa recheada com brigadeiro branco e geleia de framboesa\n• 2 brigadeiros gourmet\n• 1 trufa caramelo\n• 1 bolacha decorada',
-                'Box doce Natal 2': '• 1 espumante nacional ou vinho\n• 1 chocotone 250 gramas\n• 1 pão de mel\n• 1 alfajor\n• 2 trufas recheadas com brigadeiro branco e geleia de framboesa\n• 2 trufas de caramelo\n• 1 barra de chocolate Belga 50 gramas\n• 1 bolacha decorada\n• 2 brigadeiros gourmet\n• 2 macarons',
-                'Caixa Natal da União P': '• 1 mini espumante nacional\n• 4 Ferrero Rocher\n• 1 bolacha decorada\n• 2 trufas recheadas\n• (Caixa acompanha tampa transparente)\n\nOpção: Com espumante Freixenet por R$ 145,00.',
-                'Caixa Natal da União G': '• 1 espumante nacional ou vinho\n• 1 chocotone trufado\n• 4 Ferrero Rocher\n• 1 bolacha decorada\n• 2 trufas\n• 1 barra chocolate belga 100 gramas\n• 2 brigadeiros gourmet\n• (Caixa acompanha tampa transparente)\n\nOpção: Com espumante importado por R$ 230,00.',
-                'Cesta Natal da Gratidão': '• 1 vinho DV Catena ou espumante Freixenet\n• 1 chocolate trufado\n• 1 vidro de antepasto 180 gramas\n• 1 caixa grissinis\n• 1 caixa mini torradinhas\n• 1 caixa com bolachinhas\n• 1 barra de chocolate belga 100 gramas\n• 2 trufas de brigadeiro branco e frutas vermelhas\n• 2 trufas de caramelo\n• 1 brownie de nozes\n• 1 vaso de orquídea ou vaso de pinheiro',
-                'Cesto natal da Fé': '• 1 Freixenet ou vinho DV Catena\n• 1 barra chocolate belga 100 gramas\n• 1 vidro de Geleia 250 gramas\n• 1 caixa com bolachinhas\n• 4 brigadeiros gourmet\n• 1 brownie de nozes\n• 1 trufa',
-                'Box Natal da Amizade': '• 1 mini espumante nacional\n• 1 mini chocotone\n• 1 caixa de torradinhas ou caixa mini grissinis\n• 2 trufas recheadas\n\nOpções: Com suco de uva por R$ 165,00 | Com espumante mini Freixenet por R$ 200,00.',
-                'Caixa Natal do Amor': '• 1 caixa de grissinis\n• 1 vidro de Antepastos 150 gramas\n• 1 vinho ou espumante\n• 2 trufas recheadas brigadeiro branco e frutas vermelhas\n• 2 trufas recheadas caramelo\n• 1 brownie de nozes\n• 1 mini chocotone\n• 1 vaso de pinheiro verde\n\nOpção: Com espumante Freixenet por R$ 310,00.',
-                'Caixa Natal da Felicidade': '• 1 vinho ou espumante nacional\n• 1 caixa Grissini\n• 1 caixa mini torradas\n• 1 Chocotone 250 gramas\n• 1 caixa com bolachinhas\n• 1 brownie de nozes\n• 2 trufas de brigadeiro branco e frutas vermelhas\n• 2 trufas caramelo\n• 1 geleia de Framboesa 50 gramas\n• 1 Antepasto 150 gramas',
-                'Envelope Natal da Esperança': '• 1 mini espumante nacional\n• 4 Ferrero Rocher\n• 1 caixa torradas ou grissinis\n• 1 brownie de nozes\n\nOpções: Com espumante importado por R$ 150,00 | Com suco de uva por R$ 115,00.',
+                'Cesta Réveillon (c/ 4 Brigadeiros)': '• 1 mini espumante Freixenet\n• 1 bolacha decorada\n• 1 caixa 4 brigadeiros\n\nValor: R$ 125,00',
+                'Cesta Réveillon (c/ 4 Ferrero Rocher)': '• 1 mini espumante Freixenet\n• 1 bolacha decorada\n• 1 caixa com 4 Ferrero Rocher no lugar dos brigadeiros\n\nValor: R$ 155,00',
                 'Box Luxo': '1 Orquídea.\n1 barra de chocolate feita com chocolate belga Callebaut (consulte os sabores).\n1 caixa com 4 brigadeiros.\n2 macarons.\n1 mini espumante ou vinho grande.',
                 'Box de Flores e Doces G': '1 arranjo de flores.\n2 alfajores.\n2 pães de mel.\n4 brigadeiros gourmet.\n3 macarons.\n1 barra de chocolate Callebaut artesanal.\n1 vinho grande ou mini espumante.\n\nA caixa acompanha a inicial. Nome personalizado: acréscimo de R$ 10,00.',
                 'Box de Flores e Doces M': '1 arranjo de flores.\n2 alfajores.\n2 pães de mel.\n4 brigadeiros gourmet.\n2 macarons.\n\nA caixa acompanha a inicial. Nome personalizado: acréscimo de R$ 10,00.',
@@ -1766,20 +1755,8 @@
                 'Box Nascimento 2': '1 arranjo de flores.\n1 naninha.\n2 sachês de chá da mamãe.\n3 macarons.\n1 caixa com nome do bebê.\n\nNome personalizado incluso.'
             };
             const siteCatalog = [
-                ['Caixa box Natal da Prosperidade', 290, 'natal', '🎄', 'natal-box-prosperidade.jpg'],
-                ['Box doce Natal 2', 280, 'natal', '🎁', 'natal-box-doce-2.jpg'],
-                ['Caixa Natal do Amor', 260, 'natal', '❤️', 'natal-caixa-amor.jpg'],
-                ['Cesta Natal da Gratidão', 475, 'natal', '✨', 'natal-cesta-gratidao.jpg'],
-                ['Cesto natal da Fé', 295, 'natal', '⭐', 'natal-cesto-fe.jpg'],
-                ['Caixa Natal da Felicidade', 290, 'natal', '🎀', 'natal-caixa-felicidade.jpg'],
-                ['Cesto Natal da esperança', 225, 'natal', '🕊️', 'natal-cesto-esperanca.jpg'],
-                ['Caixa Natal da União G', 195, 'natal', '🌟', 'natal-caixa-uniao-g.jpg'],
-                ['Box Natal da Amizade', 180, 'natal', '🥂', 'natal-box-amizade.jpg'],
-                ['Box doce Natal 1', 170, 'natal', '🍫', 'natal-box-doce-1.jpg'],
-                ['Caixa Natal da emoção', 150, 'natal', '☕', 'natal-caixa-emocao.jpg'],
-                ['Envelope Natal da Esperança', 125, 'natal', '💌', 'natal-envelope-esperanca.jpg'],
-                ['Caixa Natal da União P', 115, 'natal', '🌟', 'natal-caixa-uniao-p.jpg'],
-                ['Sacola Natal da Bondade', 95, 'natal', '🛍️', 'natal-sacola-bondade.jpg'],
+                ['Cesta Réveillon (c/ 4 Brigadeiros)', 125, 'reveillon', '🥂', 'cesta-reveillon-1.jpg'],
+                ['Cesta Réveillon (c/ 4 Ferrero Rocher)', 155, 'reveillon', '✨', 'cesta-reveillon-2.jpg'],
                 ['Box de Flores G', 390, 'box', '💐', 'box-flores-g.jpg'],
                 ['Box de Flores M', 330, 'box', '💐', 'box-flores-m.png'],
                 ['Box de Flores P', 210, 'box', '💐', 'box-flores-p.jpg'],
@@ -1816,8 +1793,11 @@
                 ['Mini Bolo', 130, 'bolo', '🍰', 'mini-bolo.png'],
                 ['Bolo Bento', 75, 'bolo', '🎂', 'bolo-bento.png']
             ];
-            let nextId = data.products.length > 0 ? Math.max(...data.products.map(p => parseInt(p.id) || 0)) + 1 : 1;
             let changed = false;
+            const beforeLen = data.products.length;
+            data.products = data.products.filter(p => p.category !== 'natal' && !(p.name || '').toLowerCase().includes('natal'));
+            if (data.products.length !== beforeLen) changed = true;
+            let nextId = data.products.length > 0 ? Math.max(...data.products.map(p => parseInt(p.id) || 0)) + 1 : 1;
             siteCatalog.forEach(item => {
                 const [name, price, category, emoji, imgFile] = item;
                 const image = `img/produtos/${imgFile}`;
